@@ -127,3 +127,10 @@ sem ler o resto), senha do `theo1234` redefinida por `NOVA_SENHA=… npm run sen
 senha errada não cria sessão; certa cria `sesi.usuario` + `sesi.adm` e abre o CRM
 com "Painel ADM SUPER"; a aba ADM baixa 2 chunks sob demanda (prova o #169).
 O backup agendado rodou com exit 0 lendo o `.env.local` novo.
+
+**08/12, a pedido do Théo:** o super_adm foi renomeado de `theo1234` para
+**`admin`** (`update usuarios set username='admin'`, mesmo id e `aluno_id`) e a
+senha trocada pela que ele escolheu (está com ele, não no repo). Testado em
+produção: `admin` entra com sessão de ADM; `theo1234` não entra mais.
+Num banco recriado do zero, a 003 volta a nascer `theo1234` com `!bloqueado` —
+renomeie de novo e rode `npm run senha -- --usuario admin`.
