@@ -136,3 +136,21 @@
   color: var(--perigo-texto);
   background: var(--perigo-tinta);
 }
+
+/* ── 4A · Pequeno e de ícone: cinza cheio ──────────────────────────────────
+   `mini` e `btn-deletar-item` eram contorno; `btn-acao-tabela` já era cheio.
+   Ficam todos cheios. O `mini` ligado (`aria-pressed`, filtro) e o
+   `botao-perigo` têm visual próprio e ficam de fora; as variantes coloridas
+   (`botao-aprovar`, `botao-cracha-acao`, `botao-ver-perfil-acao`) mantêm a cor
+   do texto, só trocam o contorno pelo fundo. */
+:root[data-theme] :is(.mini:not([aria-pressed="true"], .botao-perigo), .btn-deletar-item, .btn-micro) {
+  background: var(--surface-2);
+  border-color: transparent;
+}
+:root[data-theme] :is(.mini:not([aria-pressed="true"], .botao-perigo), .btn-deletar-item, .btn-micro):hover {
+  background: var(--surface-3);
+  border-color: transparent;
+}
+:root[data-theme] .btn-deletar-item:hover {
+  color: var(--perigo-forte);
+}
