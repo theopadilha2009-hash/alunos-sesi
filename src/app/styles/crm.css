@@ -149,6 +149,7 @@ body:has(.login-tela-container) {
 }
 
 .login-titulo-marca {
+  text-transform: uppercase;
   display: block;
   white-space: nowrap;
   font-family: var(--fonte-titulo);
@@ -337,6 +338,7 @@ body:has(.login-tela-container) {
 }
 
 .sidebar-titulo {
+  text-transform: uppercase;
   display: block;
   font-family: var(--fonte-titulo);
   font-weight: 800;

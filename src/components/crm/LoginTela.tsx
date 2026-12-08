@@ -77,8 +77,8 @@ export function LoginTela() {
           <div className="login-marca">
             <Roseta tamanho={38} iconeApenas />
             <div>
-              <span className="login-titulo-marca">ALUNOS SESI</span>
-              <span className="login-sub-marca">CRM & PORTFÓLIO ESCOLAR</span>
+              <span className="login-titulo-marca">Alunos SESI</span>
+              <span className="login-sub-marca">CRM & portfólio escolar</span>
             </div>
           </div>
           <p className="login-subtexto">

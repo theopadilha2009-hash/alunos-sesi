@@ -62,11 +62,11 @@ export default async function PaginaValidarCracha({ params }: Props) {
           <div className="validar-marcas-linha">
             <Roseta tamanho={36} />
             <div className="validar-titulos-sesi">
-              <span className="validar-sigla">SISTEMA FIESC · SESI SENAI</span>
-              <span className="validar-unidade">ESCOLA SESI JOINVILLE · SANTA CATARINA</span>
+              <span className="validar-sigla">Sistema FIESC · SESI SENAI</span>
+              <span className="validar-unidade">Escola SESI Joinville · Santa Catarina</span>
             </div>
           </div>
-          <span className="validar-tag-sistema">AUTENTICAÇÃO PÚBLICA DIGITAL</span>
+          <span className="validar-tag-sistema">Autenticação pública digital</span>
         </header>
 
         {/* p7 do PDF: "não entendi a parte de validar". A página abria direto no
@@ -85,7 +85,7 @@ export default async function PaginaValidarCracha({ params }: Props) {
             <IconeEscudo tamanho={26} />
           </div>
           <div className="selo-verde-textos">
-            <span className="selo-verde-status">MATRÍCULA VALIDADA · ESTUDANTE ATIVO</span>
+            <span className="selo-verde-status">Matrícula validada · Estudante ativo</span>
             <h1 className="selo-verde-titulo">
               Estudante Ativo e Matriculado no SESI SC · Unidade Joinville
             </h1>

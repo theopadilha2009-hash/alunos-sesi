@@ -85,8 +85,8 @@ export function MuralDesafios({
       <header className="mural-topo-banner">
         <div className="mural-topo-conteudo">
           <div className="mural-badge-linha">
-            <span className="mural-tag-sesi">SESI SENAI SC · UNIDADE JOINVILLE</span>
-            <span className="mural-tag-hackathon">TEMPORADA DE DESAFIOS TÉCNICOS 2026</span>
+            <span className="mural-tag-sesi">SESI SENAI SC · Unidade Joinville</span>
+            <span className="mural-tag-hackathon">Temporada de desafios técnicos 2026</span>
           </div>
           <h1 className="mural-titulo">Mural de Desafios & Hackathons Escolares</h1>
           <p className="mural-subtitulo">
@@ -270,7 +270,7 @@ export function MuralDesafios({
           >
             <header className="modal-submissao-topo">
               <div>
-                <span className="submissao-tag">SUBMISSÃO DE PROJETO TÉCNICO</span>
+                <span className="submissao-tag">Submissão de projeto técnico</span>
                 <h3 id="modal-submissao-titulo">{desafioSelecionado.titulo}</h3>
               </div>
               {/* Sem aria-label o nome acessível deste botão é o próprio "✕",
