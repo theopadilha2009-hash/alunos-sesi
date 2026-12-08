@@ -624,9 +624,6 @@ body:has(.login-tela-container) {
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  padding: 0.58rem 0.8rem;
-  border-radius: 10px;
-  font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.18s var(--ease);
@@ -1439,12 +1436,9 @@ body:has(.login-tela-container) {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.35rem 0.75rem;
-  border-radius: var(--raio-p);
   border: 1px solid var(--line);
   background: var(--surface-2);
   color: var(--text);
-  font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.16s var(--ease);
@@ -2448,12 +2442,9 @@ body:has(.login-tela-container) {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.5rem 0.9rem;
-  border-radius: 10px;
   background: var(--surface-2);
   border: 1px solid var(--line);
   color: var(--text);
-  font-size: 0.82rem;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
@@ -2784,12 +2775,9 @@ body:has(.login-tela-container) {
   align-items: center;
   gap: 0.6rem;
   width: 100%;
-  padding: 0.65rem 0.9rem;
-  border-radius: 10px;
   background: var(--surface-2);
   border: 1px solid var(--line);
   color: var(--text);
-  font-size: 0.84rem;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.18s var(--ease);
@@ -3388,8 +3376,6 @@ body:has(.login-tela-container) {
 }
 
 .btn-salvar-perfil-grande {
-  padding: 0.85rem 1.75rem;
-  font-size: 0.95rem;
   font-weight: 800;
 }
 
@@ -3928,12 +3914,9 @@ body:has(.login-tela-container) {
 }
 
 .btn-recorte-cancelar {
-  padding: 0.62rem 1.2rem;
-  border-radius: 9px;
   border: 1px solid var(--line);
   background: transparent;
   color: var(--dim);
-  font-size: 0.84rem;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.15s var(--ease);
@@ -3948,12 +3931,9 @@ body:has(.login-tela-container) {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.62rem 1.4rem;
-  border-radius: 9px;
   border: 0;
   background: var(--accent);
   color: var(--p-tinta-escura);
-  font-size: 0.84rem;
   font-weight: 800;
   cursor: pointer;
   transition: all 0.15s var(--ease);
