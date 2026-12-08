@@ -8,10 +8,10 @@ const dados = readFileSync(new URL("../src/lib/dados.ts", import.meta.url), "utf
 
 /** Corpo de `export async function <nome>` até a próxima função exportada. */
 function corpo(nome) {
-  const inicio = dados.indexOf(`export async function ${nome}(`);
+  const inicio = dados.search(new RegExp(`(export )?async function ${nome}\\(`));
   assert.ok(inicio >= 0, `${nome} sumiu de dados.ts`);
-  const fim = dados.indexOf("export async function", inicio + 1);
-  return dados.slice(inicio, fim < 0 ? undefined : fim);
+  const fim = dados.slice(inicio + 1).search(/\n(export )?(async function|const) /);
+  return dados.slice(inicio, fim < 0 ? undefined : inicio + 1 + fim);
 }
 
 test("028: anon só lê aluno aprovado", () => {
@@ -34,7 +34,11 @@ test("quem precisa de pendente ou grava visita usa o service_role", () => {
 });
 
 test("vitrine pública continua na anon key (a RLS é a barreira)", () => {
-  assert.match(corpo("alunoPorSlug"), /clientePublico\(\)/);
-  assert.doesNotMatch(corpo("alunoPorSlug"), /clienteAdmin/);
+  assert.match(corpo("buscarAlunoPorSlug"), /clientePublico\(\)/);
+  assert.doesNotMatch(corpo("buscarAlunoPorSlug"), /clienteAdmin/);
   assert.match(corpo("contarVisitas"), /clientePublico\(\)/);
+});
+
+test("alunoPorSlug é memoizado por render (o signal do teto desliga a memoização do Next)", () => {
+  assert.match(dados, /export const alunoPorSlug = cache\(buscarAlunoPorSlug\)/);
 });
