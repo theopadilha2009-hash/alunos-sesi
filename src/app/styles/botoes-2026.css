@@ -109,3 +109,30 @@
   outline: 2px solid var(--text);
   outline-offset: 3px;
 }
+
+/* ── 2A · Secundário cinza cheio, sem borda ────────────────────────────────
+   Dez famílias quase iguais viram uma: `botao-secundario`, `botao-fraco`,
+   `btn-acao-rapida`, `btn-perfil-acao`, `btn-sidebar-acao`, `btn-copiar-breve`,
+   `btn-cracha-copiar`, `btn-cracha-link`, `btn-alvo-opcao`,
+   `btn-recorte-cancelar`. A borda fica TRANSPARENTE (não some) para nenhum
+   botão mudar de tamanho. Hover escurece um degrau, sem pintar de azul. */
+:root[data-theme] :is(.botao-secundario, .botao-fraco, .btn-acao-rapida, .btn-perfil-acao,
+  .btn-sidebar-acao, .btn-copiar-breve, .btn-cracha-copiar, .btn-cracha-link,
+  .btn-alvo-opcao:not(.btn-alvo-opcao-ativo), .btn-recorte-cancelar) {
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: transparent;
+  box-shadow: none;
+}
+:root[data-theme] :is(.botao-secundario, .botao-fraco, .btn-acao-rapida, .btn-perfil-acao,
+  .btn-sidebar-acao, .btn-copiar-breve, .btn-cracha-copiar, .btn-cracha-link,
+  .btn-alvo-opcao:not(.btn-alvo-opcao-ativo), .btn-recorte-cancelar):hover {
+  background: var(--surface-3);
+  color: var(--text);
+  border-color: transparent;
+}
+/* Classe repetida de propósito: o :is() acima pesa (0,5,0) no hover. */
+:root[data-theme] .btn-sidebar-acao.btn-sidebar-logout.btn-sidebar-logout:hover {
+  color: var(--perigo-texto);
+  background: var(--perigo-tinta);
+}
