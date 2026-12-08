@@ -1,4 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
+import { OPCOES_RESILIENCIA } from "./limite";
 
 /**
  * Cliente de leitura da vitrine.
@@ -17,6 +18,10 @@ export function clientePublico() {
   }
   return createClient(url, anon, {
     auth: { persistSession: false, autoRefreshToken: false },
-    global: { headers: { "X-Client-Info": "alunos-sesi/vitrine" } },
+    db: OPCOES_RESILIENCIA.db,
+    global: {
+      ...OPCOES_RESILIENCIA.global,
+      headers: { "X-Client-Info": "alunos-sesi/vitrine" },
+    },
   });
 }
