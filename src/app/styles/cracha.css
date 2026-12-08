@@ -460,9 +460,6 @@
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  padding: 0.65rem 0.85rem;
-  border-radius: 12px;
-  font-size: 0.82rem;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;

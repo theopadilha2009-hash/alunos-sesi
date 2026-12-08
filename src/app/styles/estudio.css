@@ -84,12 +84,9 @@
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  padding: 0.65rem;
-  font-size: 0.8rem;
   font-weight: 700;
   background: var(--surface-2);
   border: 1px solid var(--border);
-  border-radius: 8px;
   color: var(--dim);
   cursor: pointer;
   transition: all 0.15s ease;

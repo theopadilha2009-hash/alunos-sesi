@@ -16,4 +16,4 @@ Desde 08/12/2026 (#183, #184) não existem mais `claro-*.css`: o claro de cada d
 - o banco só tem o usuário `admin`; telas de aluno (editor, crachá, estúdio) exigem sessão de aluno assinada localmente com `SESSAO_SEGREDO` (payload `{id, username, role:"aluno", alunoId, iat, exp}`, HKDF `sesi-sessao-v1`/`sesi.usuario`). Só local, apague o token depois;
 - seletor sem elemento nos estados → checagem estática de concorrentes de especificidade igual entre as duas posições.
 
-Pendente do design: tokenizar hex/rgba fixos; limpar no JSX as classes antigas de botão (hoje apelidos; trocar muda tamanho, então é decisão visual). Ver [[supabase-fora-e-pente-fino-08-12]].
+Feito depois (08/12): hex repetidos viraram a paleta fixa `--p-*` no topo de `tokens.css` (#186, prova de ida e volta + oráculo 0); botões em três tamanhos, só em `botoes-2026.css` (#187, escolha 1A). Trocar `--p-*` por token semântico (`--text`, `--accent`) muda pixel nas ilhas, que redefinem esses tokens: é decisão visual, não refactor. Ver [[supabase-fora-e-pente-fino-08-12]].

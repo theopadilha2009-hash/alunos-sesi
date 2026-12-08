@@ -8,16 +8,31 @@
    pela ordem. As cores vêm dos tokens, então os dois temas saem daqui.
    ========================================================================== */
 
-/* ── Defeitos que existiam antes da escolha ─────────────────────────────────
-   O `.botao` de b-visivel-2026.css impõe padding e fonte a TODA classe que
-   anda com ele — os botões "grandes" saíam do tamanho normal. */
-:root[data-theme] .botao.botao-primario-grande {
+/* ── Tamanhos: grande, normal, compacto (escolha 1A, 08/12/2026) ───────────
+   Eram 10 tamanhos para os mesmos papéis; o tamanho mora só aqui, e as
+   classes de cada tela guardam layout e cor. O normal é o `.botao` de
+   b-visivel-2026.css. Ícones (`mini`, tabela) e as capas mini têm o próprio. */
+:root[data-theme] :is(.botao-primario-grande, .btn-salvar-perfil-grande) {
   padding: 0.8rem 1.5rem;
   font-size: 1rem;
+  font-weight: 800;
+  border-radius: var(--raio-md);
 }
-:root[data-theme] .botao.btn-salvar-perfil-grande {
-  padding: 0.85rem 1.75rem;
-  font-size: 0.95rem;
+:root[data-theme] :is(.btn-acao-rapida, .btn-recorte-cancelar, .btn-recorte-aplicar) {
+  padding: 0.62rem 1.15rem;
+  font-size: var(--fs-300);
+  border-radius: var(--raio-md);
+}
+:root[data-theme] :is(.btn-perfil-acao, .btn-sidebar-acao, .btn-cracha-acao,
+  .btn-alvo-opcao, .btn-copiar-breve) {
+  padding: 0.5rem 0.9rem;
+  font-size: 0.82rem;
+  border-radius: var(--raio-p);
+}
+/* O alvo do sticker divide uma coluna estreita em dois: com 0.9rem de lado,
+   "Banner do Perfil" quebrava em duas linhas (48 px de altura). */
+:root[data-theme] .btn-alvo-opcao {
+  padding-inline: 0.65rem;
 }
 :root[data-theme] .botao.btn-trocar-capa-mini,
 :root[data-theme] .botao.btn-remover-capa-mini {
