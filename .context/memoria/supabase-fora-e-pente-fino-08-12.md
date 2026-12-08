@@ -26,7 +26,12 @@ restaurável pelo dashboard. Se for isso, o "deixou de existir" de 04/11
 - #169: `MeuPerfilModal` e `PainelAdmIntegrado` por `next/dynamic` — o login
   baixava o painel do ADM. Boot JS do `/` em produção: 979 KB → 749 KB.
 
-**Esperando o banco voltar (Fase 4 do plano):** conferir 026/027 em produção;
+**Atualização do mesmo dia:** o banco voltou num projeto novo,
+`ggubodccagdpjbapgfbm`, na conta SESI do Théo (detalhes em [[infra-deploy]]).
+Produção: `/api/health` 200 com 44–149 ms de banco. A Fase 4 abaixo agora pode
+seguir, e o backup passou a ser urgente.
+
+**Pendente (Fase 4 do plano):** conferir 026/027 em produção;
 migration 028 com `alunos_leitura` → `using (aprovado)` (antes, mover
 `listarAlunos({incluirPendentes})` e `alunoPorId` para `clienteAdmin`), revogar o
 insert anon em `visitas_perfil`, índice em `usuarios.aluno_id`; `pg_dump`
