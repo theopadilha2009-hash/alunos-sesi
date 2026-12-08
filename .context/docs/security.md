@@ -18,7 +18,7 @@ documento.
 
 | Quem | Como se identifica | Lê | Escreve |
 |---|---|---|---|
-| Visitante (anon key) | nada | `salas`, `alunos`, `retrato_salas` — policy de select `using (true)` | nada |
+| Visitante (anon key) | nada | `salas`, `retrato_salas`, `visitas_perfil` e `alunos` **aprovados** (`using (aprovado)`, 028) | nada — visita só via `/api/visita`, com `service_role` |
 | Visitante que vota | cookie `sesi.visitante` assinado | — | `votos`, e só através do Route Handler `/api/estrela`, com `service_role` |
 | ADM | cookie `sesi.adm` (HMAC da chave) | tudo | `alunos` e `salas`, via Server Actions, com `service_role` |
 | Aluno (perfil) | cookie `sesi.usuario` assinado | o próprio perfil | o próprio perfil, via Server Action; e **só a própria pasta** no Vercel Blob, via `/api/upload` |

@@ -31,7 +31,13 @@ restaurável pelo dashboard. Se for isso, o "deixou de existir" de 04/11
 Produção: `/api/health` 200 com 44–149 ms de banco. A Fase 4 abaixo agora pode
 seguir, e o backup passou a ser urgente.
 
-**Pendente (Fase 4 do plano):** conferir 026/027 em produção;
+**Fase 4 feita em 08/12 (#172):** 028 aplicada (anon só lê aprovado, perdeu o
+insert em `visitas_perfil`, índice em `usuarios.aluno_id`), conferida pela REST
+com a anon key e pelo fluxo real de `/api/visita` (201, depois 204).
+`scripts/backup-db.sh` → `~/Backups/alunos-sesi` (primeiro dump: 08/12, só seed).
+Backup ainda é **manual**: ninguém agendou.
+
+**Texto original da pendência (referência):** conferir 026/027 em produção;
 migration 028 com `alunos_leitura` → `using (aprovado)` (antes, mover
 `listarAlunos({incluirPendentes})` e `alunoPorId` para `clienteAdmin`), revogar o
 insert anon em `visitas_perfil`, índice em `usuarios.aluno_id`; `pg_dump`
