@@ -1,4 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
+import { OPCOES_RESILIENCIA } from "./limite";
 
 /**
  * Cliente com service_role — ATRAVESSA a RLS.
@@ -18,5 +19,6 @@ export function clienteAdmin() {
   }
   return createClient(url, chave, {
     auth: { persistSession: false, autoRefreshToken: false },
+    ...OPCOES_RESILIENCIA,
   });
 }
