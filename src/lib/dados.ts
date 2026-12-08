@@ -79,14 +79,16 @@ export async function listarSalas(): Promise<Sala[]> {
  * justamente ver quem está esperando aprovação. Filtrar incondicionalmente
  * aqui esconderia do ADM a própria fila que ele tem que despachar.
  *
- * O `.eq` abaixo é o gate de verdade: a policy `alunos_leitura` do anon é
- * `using (true)` (001_schema.sql:137), então a RLS entrega o pendente para quem
- * pedir. Quem esconde é esta linha.
+ * Desde a 028 a policy `alunos_leitura` da anon é `using (aprovado)`: a RLS
+ * esconde o pendente, e o `.eq` abaixo fica como segunda trava. Com
+ * `incluirPendentes` a leitura sai pelo service_role — só chame assim depois de
+ * checar que quem pede é ADM.
  */
 export async function listarAlunos(
   opcoes: { incluirPendentes?: boolean } = {},
 ): Promise<Aluno[]> {
-  const consulta = clientePublico()
+  // A anon só enxerga aprovado (028); a fila de moderação sai pelo service_role.
+  const consulta = (opcoes.incluirPendentes ? clienteAdmin() : clientePublico())
     .from("alunos")
     .select(CAMPOS_ALUNO)
     .order("nome", { ascending: true });
@@ -159,7 +161,9 @@ export async function registrarVisita(alunoId: string, visitanteId: string): Pro
   // PK (aluno, visitante, dia) faz o `ignoreDuplicates` engolir a repetição, e
   // quem chama usa isso para não inflar o contador na tela com visita que não
   // aconteceu.
-  const { error, count } = await clientePublico()
+  // service_role: a anon perdeu o insert na 028 — só o servidor, depois de
+  // validar o cookie do visitante em /api/visita, grava visita.
+  const { error, count } = await clienteAdmin()
     .from("visitas_perfil")
     .upsert(
       { aluno_id: alunoId, visitante_id: visitanteId },
@@ -218,8 +222,13 @@ export async function alunoPorSlug(slug: string): Promise<Aluno | null> {
   return data ? resolverAluno(data as Aluno) : null;
 }
 
+/**
+ * Lê pelo service_role, aprovado ou não: quem chama é a sessão (`auth.ts`), e o
+ * dono de um perfil pendente precisa do próprio cadastro — a anon só vê
+ * aprovado (028). Nunca use para montar página pública: lá é `alunoPorSlug`.
+ */
 export async function alunoPorId(id: string): Promise<Aluno | null> {
-  const { data, error } = await clientePublico()
+  const { data, error } = await clienteAdmin()
     .from("alunos")
     .select(CAMPOS_ALUNO)
     .eq("id", id)
