@@ -68,3 +68,44 @@
   border-radius: var(--raio-p);
   padding: 0.3rem 0.65rem;
 }
+
+/* ── 1B · Primário com brilho (B15 da design-theo) ─────────────────────────
+   Junta `.botao` puro, `botao-primario`, `botao-primario-grande`,
+   `btn-cracha-download`, `btn-recorte-aplicar` e `olisesi-btn`.
+   No claro o gradiente só ESCURECE a partir do acento: clarear o canto de
+   cima derrubava o branco para 3,5:1. Medido no protótipo: 5,0 (claro) e
+   8,4 (escuro) no ponto mais claro. */
+:root[data-theme="light"] {
+  --botao-topo: var(--accent);
+  --botao-fundo: color-mix(in srgb, var(--accent) 76%, #000);
+}
+:root[data-theme="dark"] {
+  --botao-topo: color-mix(in srgb, var(--accent) 80%, #fff);
+  --botao-fundo: color-mix(in srgb, var(--accent) 78%, #000);
+}
+:root[data-theme] .botao:not(.botao-secundario, .botao-fraco, .btn-remover-capa-mini),
+:root[data-theme] .btn-cracha-download,
+:root[data-theme] .btn-recorte-aplicar,
+:root[data-theme] .olisesi-btn {
+  color: var(--on-accent);
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--botao-topo), var(--accent) 52%, var(--botao-fundo));
+  box-shadow:
+    0 10px 26px -10px color-mix(in srgb, var(--accent) 70%, transparent),
+    inset 0 1px 0 rgb(255 255 255 / 0.32);
+}
+:root[data-theme] .botao:not(.botao-secundario, .botao-fraco, .btn-remover-capa-mini):hover,
+:root[data-theme] .btn-cracha-download:hover,
+:root[data-theme] .btn-recorte-aplicar:hover,
+:root[data-theme] .olisesi-btn:hover {
+  color: var(--on-accent);
+  background: linear-gradient(135deg, var(--botao-topo), var(--accent) 52%, var(--botao-fundo));
+  filter: brightness(1.06);
+  box-shadow:
+    0 16px 32px -12px color-mix(in srgb, var(--accent) 75%, transparent),
+    inset 0 1px 0 rgb(255 255 255 / 0.32);
+}
+:root[data-theme] .botao:not(.botao-secundario, .botao-fraco, .btn-remover-capa-mini):focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
