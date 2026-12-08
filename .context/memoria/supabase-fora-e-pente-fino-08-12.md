@@ -55,3 +55,20 @@ medição.
 
 **How to apply:** comece pelo dashboard (Restore), depois `db-query.sh --psql
 "select 1"`. Ver [[pendencias-de-decisao]].
+
+**Perf medido em 08/12, banco novo (produção, n=30, mediana):** piso de rede
+(`robots.txt`) ~62 ms; `/alunos`, `/u`, `/alunos/<slug>`, `/validar`, `/turmas/<nome>`
+todos entre 116 e 126 ms, `gru1::gru1`, sem cache da Vercel (dinâmicas).
+- **Armadilha que o #167 criou:** `signal` no `fetch` desliga a memoização do Next
+  (`node_modules/next/dist/docs/.../fetch.md#memoization`), então metadata + página
+  repetiam a consulta. #175 pôs `React.cache` no `alunoPorSlug`: 20 → 10 consultas
+  por 10 visitas (`pg_stat_statements`), TTFB sem mudança medida. Qualquer outra
+  leitura chamada 2× no mesmo render precisa de `cache()` pelo mesmo motivo.
+- **Descartadas por número, não feitas:** paralelizar `listarSalas` (tem cache em
+  memória de 5 min, quase nunca vai ao banco) e filtrar `/turmas` por `sala_id`
+  (a rota já está no mesmo patamar das outras). Sobram ~55 ms de servidor por página,
+  a maior parte render. GIFs `loading="lazy"` no `StickerCanvas` seguem **não medidos**
+  (é custo do navegador; precisa de Playwright com sessão real).
+- Instrumento que funciona: delta de `sum(calls)` no `pg_stat_statements` antes/depois
+  de N visitas. O endpoint de logs da Management API mudou (`logs.all` removido; o
+  novo `logs` usa ClickHouse e não tem `edge_logs`).
