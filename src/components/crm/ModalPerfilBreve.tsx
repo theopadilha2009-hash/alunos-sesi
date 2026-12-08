@@ -194,7 +194,7 @@ export function ModalPerfilBreve({ aluno, onFechar, onAbrirCracha }: Props) {
               >
                 <img
                   src={st.url}
-                  alt={st.rotulo || "Sticker"}
+                  alt={st.rotulo || "Figurinha"}
                   style={{ width: "100%", height: "auto", display: "block" }}
                 />
               </div>
@@ -220,7 +220,7 @@ export function ModalPerfilBreve({ aluno, onFechar, onAbrirCracha }: Props) {
                   title="Abrir crachá digital institucional"
                 >
                   <IconeCracha tamanho={14} />
-                  <span>Ver Crachá</span>
+                  <span>Ver crachá</span>
                 </button>
               ) : null}
             </div>
@@ -293,7 +293,7 @@ export function ModalPerfilBreve({ aluno, onFechar, onAbrirCracha }: Props) {
                 ) : (
                   <>
                     <IconeCopiar tamanho={13} />
-                    <span>Copiar Link</span>
+                    <span>Copiar link</span>
                   </>
                 )}
               </button>
@@ -407,7 +407,7 @@ export function ModalPerfilBreve({ aluno, onFechar, onAbrirCracha }: Props) {
                               >
                                 <img
                                   src={st.url}
-                                  alt={st.rotulo || "Sticker"}
+                                  alt={st.rotulo || "Figurinha"}
                                   style={{ width: "100%", height: "auto", display: "block" }}
                                 />
                               </div>
@@ -477,7 +477,7 @@ export function ModalPerfilBreve({ aluno, onFechar, onAbrirCracha }: Props) {
               title="Gerar mini-currículo A4 pronto para imprimir"
             >
               <IconeDownload tamanho={15} />
-              <span>Mini-Currículo (A4)</span>
+              <span>Minicurrículo (A4)</span>
             </button>
 
             <Link

@@ -197,7 +197,7 @@ export function CrachaModal({ aluno, role, onClose }: Props) {
               <Roseta tamanho={26} />
               <div>
                 <span className="cracha-logo-texto">ESCOLA SESI</span>
-                <span className="cracha-sub">STUDENT PASS · 2026</span>
+                <span className="cracha-sub">CRACHÁ ESTUDANTIL · 2026</span>
               </div>
             </div>
             {/* O "chip dourado" saiu em 04/11 (pedido do Théo): imitava o
@@ -298,7 +298,7 @@ export function CrachaModal({ aluno, role, onClose }: Props) {
               title="Copiar link do portfólio"
             >
               <IconeCopiar tamanho={15} />
-              <span>{erroCopiar ? "Não deu para copiar" : copiado ? "Link Copiado!" : "Copiar Link"}</span>
+              <span>{erroCopiar ? "Não deu para copiar" : copiado ? "Link copiado!" : "Copiar link"}</span>
             </button>
 
             <Link
@@ -308,7 +308,7 @@ export function CrachaModal({ aluno, role, onClose }: Props) {
               title="Acessar página pública do estudante"
             >
               <IconeLinkExterno tamanho={14} />
-              <span>Ver Página</span>
+              <span>Ver página</span>
             </Link>
           </div>
 

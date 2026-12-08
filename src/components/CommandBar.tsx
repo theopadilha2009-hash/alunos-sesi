@@ -176,7 +176,7 @@ export function CommandBar({
       {
         tipo: "acao",
         id: "acao-copiar-vitrine",
-        titulo: "Copiar Link da Vitrine",
+        titulo: "Copiar link da vitrine",
         subtitulo: "Compartilhe o diretório com a turma",
         icone: <IconeLink tamanho={16} />,
         // Assíncrona porque o resultado da cópia decide o que acontece depois.

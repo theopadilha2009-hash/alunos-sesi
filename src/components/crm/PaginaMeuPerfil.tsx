@@ -1038,7 +1038,7 @@ export function PaginaMeuPerfil({ usuario, alunoAtual, salas, onAtualizarAluno }
               title="Abrir e baixar crachá digital institucional"
             >
               <IconeCracha tamanho={16} />
-              <span>Ver Crachá Digital</span>
+              <span>Ver crachá digital</span>
             </button>
           ) : null}
 
@@ -1047,10 +1047,10 @@ export function PaginaMeuPerfil({ usuario, alunoAtual, salas, onAtualizarAluno }
               type="button"
               className="btn-perfil-acao"
               onClick={() => setCurriculoAberto(true)}
-              title="Gerar Mini-Currículo em formato A4"
+              title="Gerar minicurrículo em formato A4"
             >
               <IconeDownload tamanho={15} />
-              <span>Mini-Currículo (A4)</span>
+              <span>Minicurrículo (A4)</span>
             </button>
           ) : null}
 
@@ -1123,7 +1123,7 @@ export function PaginaMeuPerfil({ usuario, alunoAtual, salas, onAtualizarAluno }
         <div className="hero-banner-acoes-flutuantes">
           <label className="btn-hero-banner-acao" title="Escolher uma nova imagem para o banner">
             <IconeUpload tamanho={14} />
-            <span>{capa ? "Trocar Banner" : "Adicionar Banner"}</span>
+            <span>{capa ? "Trocar capa" : "Adicionar capa"}</span>
             <input
               type="file"
               accept="image/*"
@@ -1184,14 +1184,14 @@ export function PaginaMeuPerfil({ usuario, alunoAtual, salas, onAtualizarAluno }
             }}
             title={st.rotulo || "Elemento visual"}
           >
-            <img src={st.url} alt={st.rotulo || "Sticker"} style={{ width: "100%", height: "auto", display: "block" }} />
+            <img src={st.url} alt={st.rotulo || "Figurinha"} style={{ width: "100%", height: "auto", display: "block" }} />
           </div>
         ))}
 
         <div className="hero-banner-conteudo">
           <div className="hero-banner-avatar-wrap">
             <Avatar nome={nome} foto={foto} className="hero-banner-avatar" />
-            <span className="hero-banner-status-dot" title="Online" />
+            <span className="hero-banner-status-dot" title="Ativo" />
           </div>
 
           <div className="hero-banner-textos">
@@ -1220,12 +1220,12 @@ export function PaginaMeuPerfil({ usuario, alunoAtual, salas, onAtualizarAluno }
               </span>
               {linkedin ? (
                 <span className="meta-item meta-rede-ativa">
-                  <IconeLinkedIn tamanho={14} /> LinkedIn Ativo
+                  <IconeLinkedIn tamanho={14} /> LinkedIn conectado
                 </span>
               ) : null}
               {github ? (
                 <span className="meta-item meta-rede-ativa">
-                  <IconeGitHub tamanho={14} /> GitHub Ativo
+                  <IconeGitHub tamanho={14} /> GitHub conectado
                 </span>
               ) : null}
               {temAlteracoesNaoSalvas ? (
@@ -1385,7 +1385,7 @@ export function PaginaMeuPerfil({ usuario, alunoAtual, salas, onAtualizarAluno }
                 >
                   <IconeCopiar tamanho={15} />
                   <span>
-                    {erroLink ? "Não deu para copiar" : linkCopiado ? "Link Copiado!" : "Copiar Link"}
+                    {erroLink ? "Não deu para copiar" : linkCopiado ? "Link copiado!" : "Copiar link"}
                   </span>
                 </button>
 
@@ -1403,10 +1403,10 @@ export function PaginaMeuPerfil({ usuario, alunoAtual, salas, onAtualizarAluno }
                   type="button"
                   className="btn-acao-rapida"
                   onClick={() => setCurriculoAberto(true)}
-                  title="Gerar Mini-Currículo A4 para vagas de estágio"
+                  title="Gerar minicurrículo A4 para vagas de estágio"
                 >
                   <IconeDownload tamanho={15} />
-                  <span>Mini-Currículo A4</span>
+                  <span>Minicurrículo A4</span>
                 </button>
 
                 <Link
@@ -2089,7 +2089,7 @@ export function PaginaMeuPerfil({ usuario, alunoAtual, salas, onAtualizarAluno }
                         <div className="projeto-capa-overlay-acoes">
                           <label className="botao botao-secundario btn-trocar-capa-mini" style={{ cursor: "pointer" }}>
                             <IconeUpload tamanho={13} />
-                            <span>Trocar Foto</span>
+                            <span>Trocar foto</span>
                             <input
                               type="file"
                               accept="image/*"
@@ -2189,7 +2189,7 @@ export function PaginaMeuPerfil({ usuario, alunoAtual, salas, onAtualizarAluno }
                       disabled={enviando === "projeto"}
                     >
                       {editandoProjId ? <IconeCheck tamanho={15} /> : <IconePlus tamanho={15} />}
-                      <span>{editandoProjId ? "Salvar Alterações no Projeto" : "Adicionar Projeto à Lista"}</span>
+                      <span>{editandoProjId ? "Salvar projeto" : "Adicionar projeto à lista"}</span>
                     </button>
                   </div>
                 </div>
@@ -2317,7 +2317,7 @@ export function PaginaMeuPerfil({ usuario, alunoAtual, salas, onAtualizarAluno }
 
                   {novaMidiaUrl ? (
                     <div className="preview-galeria-novo">
-                      <img src={novaMidiaUrl} alt="Preview" className="preview-galeria-img" />
+                      <img src={novaMidiaUrl} alt="Prévia da imagem" className="preview-galeria-img" />
                       <button
                         type="button"
                         className="btn-limpar-preview"
@@ -2542,7 +2542,7 @@ export function PaginaMeuPerfil({ usuario, alunoAtual, salas, onAtualizarAluno }
 
                 <div className="form-dupla">
                   <label className="campo-form">
-                    <span className="label-texto">Nova Senha</span>
+                    <span className="label-texto">Nova senha</span>
                     <input
                       type="password"
                       name="novaSenha"
@@ -2555,7 +2555,7 @@ export function PaginaMeuPerfil({ usuario, alunoAtual, salas, onAtualizarAluno }
                   </label>
 
                   <label className="campo-form">
-                    <span className="label-texto">Confirmar Nova Senha</span>
+                    <span className="label-texto">Confirmar nova senha</span>
                     <input
                       type="password"
                       name="confirmarSenha"
@@ -2689,7 +2689,7 @@ export function PaginaMeuPerfil({ usuario, alunoAtual, salas, onAtualizarAluno }
               disabled={salvando}
             >
               <IconeCheck tamanho={16} />
-              <span>{salvando ? "Salvando Alterações…" : "Salvar Todas as Alterações"}</span>
+              <span>{salvando ? "Salvando alterações…" : "Salvar alterações"}</span>
             </button>
           </div>
         </main>

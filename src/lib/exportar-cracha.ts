@@ -83,7 +83,7 @@ export async function baixarCrachaPng(
   ctx.lineWidth = 2;
   ctx.stroke();
 
-  // 3. Topo institucional (Logo SESI + STUDENT PASS)
+  // 3. Topo institucional (Logo SESI + crachá estudantil)
   ctx.fillStyle = "#ffffff";
   ctx.font = "bold 26px system-ui, -apple-system, sans-serif";
   ctx.textAlign = "left";
@@ -91,7 +91,7 @@ export async function baixarCrachaPng(
 
   ctx.fillStyle = "#3fc2bc";
   ctx.font = "bold 14px system-ui, -apple-system, sans-serif";
-  ctx.fillText("STUDENT PASS · 2026", 56, 142);
+  ctx.fillText("CRACHÁ ESTUDANTIL · 2026", 56, 142);
 
   // Chip Dourado
   ctx.save();

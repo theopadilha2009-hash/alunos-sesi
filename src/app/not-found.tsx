@@ -31,7 +31,7 @@ export default function NotFound() {
             404
           </div>
           <h2 style={{ fontSize: "1.5rem", fontWeight: 700, marginBottom: "0.75rem" }}>
-            Página ou Estudante não encontrado
+            Página ou estudante não encontrado
           </h2>
           <p style={{ color: "var(--dim)", fontSize: "0.95rem", lineHeight: 1.5, marginBottom: "1.75rem" }}>
             O perfil ou recurso que você tentou acessar não existe, foi removido ou o link está incorreto.

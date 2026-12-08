@@ -272,7 +272,7 @@ export function PerfilInterativo({
                 pointerEvents: "none",
                 zIndex: 3,
               }}
-              title={st.rotulo || "Sticker"}
+              title={st.rotulo || "Figurinha"}
             >
               <img
                 src={st.url}
@@ -440,7 +440,7 @@ export function PerfilInterativo({
                           >
                             <img
                               src={st.url}
-                              alt={st.rotulo || "Sticker"}
+                              alt={st.rotulo || "Figurinha"}
                               style={{ width: "100%", height: "auto", display: "block" }}
                             />
                           </div>
@@ -601,7 +601,7 @@ export function PerfilInterativo({
                 title="Gerar e imprimir mini-currículo em folha A4"
               >
                 <IconeDownload tamanho={15} />
-                <span>Mini-Currículo (PDF A4)</span>
+                <span>Minicurrículo (PDF A4)</span>
               </button>
 
               <Link
@@ -631,12 +631,12 @@ export function PerfilInterativo({
                 {copiado ? (
                   <>
                     <IconeCheck tamanho={14} />
-                    <span>Link Copiado!</span>
+                    <span>Link copiado!</span>
                   </>
                 ) : (
                   <>
                     <IconeCopiar tamanho={14} />
-                    <span>Copiar Link do Perfil</span>
+                    <span>Copiar link do perfil</span>
                   </>
                 )}
               </button>

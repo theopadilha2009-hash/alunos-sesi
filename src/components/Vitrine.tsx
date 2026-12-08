@@ -364,7 +364,7 @@ export function Vitrine({ alunos, salas, retrato, meusVotos, ehAdm = false }: Pr
           type="button"
           className="botao-cmd-trigger"
           onClick={() => setCmdAberto(true)}
-          title="Abrir Command Palette (⌘K)"
+          title="Abrir busca rápida (⌘K)"
           aria-label="Abrir busca por comando"
         >
           <span className="cmd-lupa">🔍</span>
@@ -394,11 +394,11 @@ export function Vitrine({ alunos, salas, retrato, meusVotos, ehAdm = false }: Pr
             type="button"
             className={`btn-modo ${visualizacao === "grade" ? "btn-modo-ativo" : ""}`}
             onClick={() => setVisualizacao("grade")}
-            title="Visualização em Cards 3D"
+            title="Visualização em cartões 3D"
             aria-pressed={visualizacao === "grade"}
           >
             <IconeCards tamanho={14} />
-            Cards
+            Cartões
           </button>
           <button
             type="button"
