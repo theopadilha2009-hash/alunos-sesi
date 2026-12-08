@@ -10,6 +10,7 @@ import {
   MAX_DATA_URL_FOTO,
   MAX_CARACTERES_DESCRICAO_PROJETO,
   MAX_CARACTERES_TITULO_PROJETO,
+  MAX_CARACTERES_URL,
   MAX_DATA_URL_IMAGEM,
   MAX_EMAIL_LOCAL,
   MAX_HABILIDADES,
@@ -58,7 +59,7 @@ const REGEX_DATA_IMAGE = /^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9
 export function urlSegura(url: unknown): string | null {
   if (typeof url !== "string") return null;
   const limpa = url.trim();
-  if (!limpa || limpa.length > 2048) return null;
+  if (!limpa || limpa.length > MAX_CARACTERES_URL) return null;
 
   // Rejeita tentativas de injeção de script
   if (/^(javascript|vbscript|data|file):/i.test(limpa)) {
@@ -85,7 +86,7 @@ export function urlImagemSegura(url: unknown, maxDataUrl = MAX_DATA_URL_IMAGEM):
   if (!limpa) return null;
 
   if (PROTOCOLOS_PERMITIDOS.test(limpa)) {
-    return limpa.length <= 2048 ? limpa : null;
+    return limpa.length <= MAX_CARACTERES_URL ? limpa : null;
   }
 
   // Permite data URL somente de imagens válidas com tamanho sob controle

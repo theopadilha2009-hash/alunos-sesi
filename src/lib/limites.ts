@@ -30,6 +30,9 @@ export const MAX_VIDEOS = 4;
  */
 export const MAX_HABILIDADES = 6;
 
+/** Teto de uma URL http(s) aceita no perfil — `urlSegura`, `urlImagemSegura` e o link de vídeo. */
+export const MAX_CARACTERES_URL = 2048;
+
 /** Teto do data URL de imagem de perfil/capa — o default de `urlImagemSegura`. */
 export const MAX_DATA_URL_IMAGEM = 2 * 1024 * 1024;
 
@@ -251,7 +254,7 @@ const TETO_BYTES: Record<CampoPerfil, number> = {
   stickers: LIMITES_STICKERS.maxDataUrlBytes,
   foto: MAX_DATA_URL_FOTO,
   capa: MAX_DATA_URL_CAPA,
-  videos: 2048,
+  videos: MAX_CARACTERES_URL,
 };
 
 export function tetoDoCampo(campo: CampoPerfil): number {

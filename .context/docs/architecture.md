@@ -149,7 +149,7 @@ Server por padrão. Vinte e um componentes são `"use client"`, mais os dois err
 boundaries:
 
 - **Vitrine e crachá:** `Vitrine`, `CartaoAluno`, `TabelaAlunos`, `CommandBar`,
-  `CrachaModal`, `CurriculoImpressao`, `PerfilInterativo`, `TopProjetosTurma`,
+  `CrachaModal`, `CurriculoImpressao`, `PerfilInterativo`,
   `RedesBadges`, `TemaToggle`, `VideoEmbed`.
 - **ADM:** `adm/FormAluno`, `adm/ImportarLista`.
 - **CRM:** `crm/CrmApp`, `crm/LoginTela`, `crm/PaginaMeuPerfil`,

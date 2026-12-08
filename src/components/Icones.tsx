@@ -208,12 +208,6 @@ export const IconeFogo = ({ tamanho = 16, className = "" }: Props) => (
   </Base>
 );
 
-export const IconeSolLua = ({ tamanho = 16, className = "" }: Props) => (
-  <Base tamanho={tamanho} className={className}>
-    <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.5 5.5 0 0 1-7.54-7.54C12.92 3.04 12.46 3 12 3z" />
-  </Base>
-);
-
 export const IconeLink = ({ tamanho = 16, className = "" }: Props) => (
   <Base tamanho={tamanho} className={className}>
     <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
@@ -303,14 +297,6 @@ export const IconeCrop = ({ tamanho = 15, className = "" }: Props) => (
   <Base tamanho={tamanho} className={className}>
     <path d="M6 2v14a2 2 0 0 0 2 2h14" />
     <path d="M18 22V8a2 2 0 0 0-2-2H2" />
-  </Base>
-);
-
-export const IconeCasa = ({ tamanho = 16, className = "" }: Props) => (
-  <Base tamanho={tamanho} className={className}>
-    <path d="M3.5 10.5 12 3.5l8.5 7" />
-    <path d="M5.5 9.2V20h13V9.2" />
-    <path d="M9.8 20v-5.5h4.4V20" />
   </Base>
 );
 

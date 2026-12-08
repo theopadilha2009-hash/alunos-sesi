@@ -279,8 +279,7 @@
 
 /* src: crm.css:681-684, 855-857, 1943-1946 */
 :root[data-theme="light"] .card-portfolio-estudante:hover,
-:root[data-theme="light"] .card-criacao-mural:hover,
-:root[data-theme="light"] .card-top-projeto:hover {
+:root[data-theme="light"] .card-criacao-mural:hover {
   box-shadow: 0 18px 38px -16px rgb(15 23 42 / 0.18);
 }
 
@@ -420,11 +419,6 @@
 
 :root[data-theme="light"] .breve-estrelas {
   /* src: crm.css:1347 — ★ var(--amarelo) dentro do modal-breve (papel) */
-  color: #a16207;
-}
-
-:root[data-theme="light"] .top-projetos-tag {
-  /* src: crm.css:1906 — rótulo uppercase var(--amarelo) sobre surface-2 */
   color: #a16207;
 }
 
