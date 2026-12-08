@@ -52,12 +52,12 @@ const PRESETS_STICKERS: { rotulo: string; url: string; tipo: "gif" | "sticker" }
     tipo: "gif",
   },
   {
-    rotulo: "Retro Arcade / Code",
+    rotulo: "Fliperama retrô",
     url: "https://media.giphy.com/media/3oKIPnAiaMCws8nOsE/200.gif",
     tipo: "gif",
   },
   {
-    rotulo: "Foguete / Launch Pixel",
+    rotulo: "Foguete em pixel",
     url: "https://media.giphy.com/media/xT9IgzoKnwFNmISR8I/200.gif",
     tipo: "gif",
   },
@@ -164,7 +164,7 @@ export function StickerCanvas({
       id: `st_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
       url,
       tipo,
-      rotulo: rotuloCustom.trim() || (tipo === "gif" ? "GIF Personalizado" : "Sticker"),
+      rotulo: rotuloCustom.trim() || (tipo === "gif" ? "GIF personalizado" : "Figurinha"),
       x: 50,
       y: 50,
       tamanho: 70,
@@ -386,7 +386,7 @@ export function StickerCanvas({
       <header className="estudio-topo">
         <div className="estudio-titulos">
           <span className="estudio-badge">ESTÚDIO CRIATIVO ESTILO CANVA</span>
-          <h2>Personalize seu Perfil & Projetos com Stickers e GIFs</h2>
+          <h2>Personalize seu perfil e projetos com figurinhas e GIFs</h2>
           <p>
             Dê vida e personalidade ao seu espaço escolar: adicione GIFs em pixel art, robôs do SESI,
             insígnias ou cole o GIF do seu personagem favorito (ex: Homem-Aranha) diretamente por cima das suas criações!
@@ -711,7 +711,7 @@ export function StickerCanvas({
                     }}
                     title={`${st.rotulo} (Arraste para mover)`}
                   >
-                    <img src={st.url} alt={st.rotulo || "Sticker"} className="sticker-img" />
+                    <img src={st.url} alt={st.rotulo || "Figurinha"} className="sticker-img" />
                     {isSelected ? <div className="sticker-bounding-box" /> : null}
                   </div>
                 );
@@ -775,7 +775,7 @@ export function StickerCanvas({
                             }}
                             title={`${st.rotulo} (Arraste para mover)`}
                           >
-                            <img src={st.url} alt={st.rotulo || "Sticker"} className="sticker-img" />
+                            <img src={st.url} alt={st.rotulo || "Figurinha"} className="sticker-img" />
                             {isSelected ? <div className="sticker-bounding-box" /> : null}
                           </div>
                         );

@@ -31,7 +31,7 @@ export function BotaoRemover({
       }}
     >
       <input type="hidden" name="id" value={id} />
-      <button type="submit" className="mini botao-perigo" title="Remove o aluno">
+      <button type="submit" className="mini botao-perigo" title="Remover o aluno">
         Remover
       </button>
     </form>

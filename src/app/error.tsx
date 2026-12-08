@@ -70,7 +70,7 @@ export default function ErrorBoundary({ error, reset }: Props) {
             className="botao botao-primario"
             onClick={() => reset()}
           >
-            ↻ Tentar Novamente
+            ↻ Tentar novamente
           </button>
           <Link href="/alunos" className="botao botao-fraco">
             ← Ver a turma

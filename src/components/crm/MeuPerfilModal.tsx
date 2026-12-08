@@ -74,7 +74,7 @@ export function MeuPerfilModal({
         className="meu-perfil-janela"
         role="dialog"
         aria-modal="true"
-        aria-label="Meu Perfil & Portfólio Pessoal"
+        aria-label="Meu perfil e portfólio"
         tabIndex={-1}
         ref={janelaRef}
         onClick={(e) => e.stopPropagation()}
@@ -83,7 +83,7 @@ export function MeuPerfilModal({
           type="button"
           className="drawer-fechar meu-perfil-fechar"
           onClick={onFechar}
-          aria-label="Fechar Meu Perfil"
+          aria-label="Fechar meu perfil"
           title="Fechar"
         >
           ✕

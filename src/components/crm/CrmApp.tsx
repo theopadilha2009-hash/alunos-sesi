@@ -570,7 +570,7 @@ export function CrmApp({
             type="button"
             className="sidebar-busca-btn"
             onClick={() => setCmdAberto(true)}
-            title="Buscar com Command Palette (⌘K)"
+            title="Busca rápida (⌘K)"
           >
             <span>Buscar...</span>
             <kbd className="sidebar-kbd">⌘K</kbd>
@@ -728,8 +728,8 @@ export function CrmApp({
               <button
                 type="button"
                 className="user-editar-btn"
-                title="Editar Perfil"
-                aria-label="Editar Perfil"
+                title="Editar perfil"
+                aria-label="Editar perfil"
                 style={{
                   background: "none",
                   border: 0,
@@ -756,7 +756,7 @@ export function CrmApp({
                 title="Visualizar e baixar meu crachá digital"
               >
                 <IconeCracha tamanho={15} />
-                <span>Meu Crachá</span>
+                <span>Meu crachá</span>
               </button>
             ) : null}
 
@@ -817,7 +817,7 @@ export function CrmApp({
               onClick={() => setPerfilAberto(true)}
             >
               <IconeEditar tamanho={15} />
-              <span>Editar Meu Perfil</span>
+              <span>Editar perfil</span>
             </button>
           </div>
         </header>
@@ -965,10 +965,10 @@ export function CrmApp({
                     type="button"
                     className={`btn-modo ${modoVisualizacao === "cards" ? "btn-modo-ativo" : ""}`}
                     onClick={() => setModoVisualizacao("cards")}
-                    title="Formato Cards"
+                    title="Formato em cartões"
                   >
                     <IconeCards tamanho={14} />
-                    <span>Cards</span>
+                    <span>Cartões</span>
                   </button>
                   {/* A tabela de GESTÃO (com fixar/destacar/ações) era uma aba
                       própria. Virou modo aqui em 04/11: mesmo dado, um caminho

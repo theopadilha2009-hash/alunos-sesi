@@ -184,7 +184,7 @@ export default async function PaginaCartaoNfcBio({ params }: Props) {
               <IconeCracha tamanho={18} />
             </span>
             <div className="nfc-link-corpo">
-              <span className="nfc-link-label">Ver Crachá Digital & Portfólio</span>
+              <span className="nfc-link-label">Ver crachá digital e portfólio</span>
               <span className="nfc-link-sub">Projetos, mídias e detalhes completos</span>
             </div>
             <IconeLinkExterno tamanho={15} />
@@ -265,7 +265,7 @@ export default async function PaginaCartaoNfcBio({ params }: Props) {
               <IconeDownload tamanho={18} />
             </span>
             <div className="nfc-link-corpo">
-              <span className="nfc-link-label">Mini-Currículo / One-Pager (A4)</span>
+              <span className="nfc-link-label">Minicurrículo de uma página (A4)</span>
               <span className="nfc-link-sub">PDF pronto para estágios e processos seletivos</span>
             </div>
             <IconeLinkExterno tamanho={15} />

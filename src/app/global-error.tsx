@@ -39,7 +39,7 @@ export default function GlobalError({
             textAlign: "center",
           }}
         >
-          <h2 style={{ fontSize: "1.75rem", marginBottom: "1rem" }}>Falha Crítica no Sistema</h2>
+          <h2 style={{ fontSize: "1.75rem", marginBottom: "1rem" }}>Falha crítica no sistema</h2>
           <p style={{ color: "rgba(242,245,247,0.7)", marginBottom: "2rem", lineHeight: 1.5 }}>
             Ocorreu uma falha inesperada na interface. Por favor, tente recarregar o aplicativo.
           </p>
@@ -57,7 +57,7 @@ export default function GlobalError({
               cursor: "pointer",
             }}
           >
-            Recarregar Aplicativo
+            Recarregar aplicativo
           </button>
         </div>
       </body>
