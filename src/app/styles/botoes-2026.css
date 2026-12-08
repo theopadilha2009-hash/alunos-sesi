@@ -1,0 +1,70 @@
+/* ==========================================================================
+   botoes-2026.css — um visual por PAPEL de botão (escolha 1B, 2A, 3A, 4A do
+   protótipo de 08/12/2026). O app tinha ~40 classes de botão; aqui elas são
+   agrupadas por papel sem renomear nada no JSX.
+
+   Vem por ÚLTIMO na cascata e usa `:root[data-theme] .x` (0,3,0) de propósito:
+   empata com as regras `:root[data-theme="light"] .x` dos claro-*.css e ganha
+   pela ordem. As cores vêm dos tokens, então os dois temas saem daqui.
+   ========================================================================== */
+
+/* ── Defeitos que existiam antes da escolha ─────────────────────────────────
+   O `.botao` de b-visivel-2026.css impõe padding e fonte a TODA classe que
+   anda com ele — os botões "grandes" saíam do tamanho normal. */
+:root[data-theme] .botao.botao-primario-grande {
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+}
+:root[data-theme] .botao.btn-salvar-perfil-grande {
+  padding: 0.85rem 1.75rem;
+  font-size: 0.95rem;
+}
+:root[data-theme] .botao.btn-trocar-capa-mini,
+:root[data-theme] .botao.btn-remover-capa-mini {
+  min-height: 0;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.75rem;
+}
+
+/* ── 3A · Perigo: tingido no dia a dia ─────────────────────────────────────
+   Antes o "Remover o aluno" (`mini botao-perigo`) perdia o vermelho para o
+   `.mini` e parecia desligado (contraste 4,0 no claro). A confirmação final é
+   o `confirm()` do navegador, então não há vermelho cheio no app. */
+:root[data-theme="light"] {
+  --perigo-tinta: #fbe9e7;
+  --perigo-texto: #9b2a21;
+  --perigo-forte: #b8342a;
+}
+:root[data-theme="dark"] {
+  --perigo-tinta: rgb(226 104 94 / 0.16);
+  --perigo-texto: #f3a39b;
+  --perigo-forte: #e2685e;
+}
+:root[data-theme] .botao-perigo,
+:root[data-theme] .btn-remover-capa-mini,
+:root[data-theme] .btn-limpar-preview,
+:root[data-theme] .btn-remover-sticker {
+  background: var(--perigo-tinta);
+  color: var(--perigo-texto);
+  border-color: transparent;
+  font-weight: 700;
+}
+:root[data-theme] .botao-perigo:hover,
+:root[data-theme] .btn-remover-capa-mini:hover,
+:root[data-theme] .btn-limpar-preview:hover,
+:root[data-theme] .btn-remover-sticker:hover {
+  background: var(--perigo-forte);
+  color: #fff;
+  border-color: transparent;
+}
+:root[data-theme="dark"] .botao-perigo:hover,
+:root[data-theme="dark"] .btn-remover-capa-mini:hover,
+:root[data-theme="dark"] .btn-limpar-preview:hover,
+:root[data-theme="dark"] .btn-remover-sticker:hover {
+  color: #1a0705;
+}
+:root[data-theme] .btn-limpar-preview,
+:root[data-theme] .btn-remover-sticker {
+  border-radius: var(--raio-p);
+  padding: 0.3rem 0.65rem;
+}
