@@ -20,6 +20,6 @@
 - [Visão geral escolar](visao-geral-escolar.md) — a home "Visão geral" virou a porta do CRM (20/10), e vitrine/turma ganharam cabeçalho e métricas; cursos/aulas/calendário ainda não têm dado
 - [O peso das imagens (Giphy)](peso-das-imagens-stickers.md) — o "pesado" de 16/10 era real: GIFs do Giphy no original a 44px (5,9MB no modal); por que o Resource Timing não mostrava, e o fix da rendição #126
 - [notFound() devolve 200](notfound-devolve-200.md) — sistêmico no Next 16.3.5 (página dinâmica), pré-existente, não é o loading nem o proxy; impacto baixo porque os perfis são noindex
-- [Seed demo 025 e links sociais](seed-demo-025-e-links-sociais.md) — a demo de 19/10 em 3 PRs: seed, turma com acento que dava 404 (`params` chega encoded) e polimento ao vivo; limpeza dos `demo-*` e 7 achados menores seguem em aberto
+- [Seed demo 025 e links sociais](seed-demo-025-e-links-sociais.md) — a demo de 19/10 em 3 PRs: seed, turma com acento que dava 404 (`params` chega encoded) e polimento ao vivo; alunos de exemplo apagados em 08/12; 7 achados menores seguem em aberto
 - [Token do Supabase autorizado](token-supabase-autorizado.md) — PAT da conta SESI liberado para sempre; mora em ~/.claude/.env.tokens, nunca no repo; não pedir revogação
 - [Tema claro nos domínios e oráculo de CSS](css-tema-claro-e-oraculo.md) — sem claro-*.css desde 08/12; como provar refactor de CSS sem mudar pixel
