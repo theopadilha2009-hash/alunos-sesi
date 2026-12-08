@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { logger } from "./debug";
 import { extrairHabilidades } from "./habilidades";
 import { SENHA_BLOQUEADA } from "./senha";
@@ -209,7 +210,16 @@ export async function listarRetrato(): Promise<RetratoSala[]> {
   return retratos;
 }
 
-export async function alunoPorSlug(slug: string): Promise<Aluno | null> {
+/**
+ * Memoizado por render com `React.cache`: `generateMetadata` e a página pedem o
+ * mesmo slug, e o `fetch` do Supabase não é deduplicado pelo Next porque leva
+ * `signal` (o teto de 5s de `supabase/limite.ts` — com signal o Next desliga a
+ * memoização). Sem isto cada perfil fazia 2 consultas iguais (medido: 20 para
+ * 10 visitas em `pg_stat_statements`, 08/12/2026).
+ */
+export const alunoPorSlug = cache(buscarAlunoPorSlug);
+
+async function buscarAlunoPorSlug(slug: string): Promise<Aluno | null> {
   const { data, error } = await clientePublico()
     .from("alunos")
     .select(CAMPOS_ALUNO)
