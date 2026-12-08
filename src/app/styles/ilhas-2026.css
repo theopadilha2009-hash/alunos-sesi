@@ -68,3 +68,9 @@
 :root[data-theme="light"] .login-card {
   box-shadow: 0 25px 60px -20px rgb(0 0 0 / 0.85);
 }
+
+/* O banner do perfil é escuro nos dois temas (foto + véu preto). No claro,
+   `--accent-texto` (#0f5e83) some sobre ele; usa o tom do escuro (#98d5ee). */
+:root[data-theme="light"] .perfil-hero-banner .meta-rede-ativa {
+  color: #98d5ee;
+}

@@ -1092,7 +1092,7 @@ export function PaginaMeuPerfil({ usuario, alunoAtual, salas, onAtualizarAluno }
                 title="Abrir portfólio público em nova aba"
               >
                 <IconeLinkExterno tamanho={15} />
-                <span>Página Pública</span>
+                <span>Página pública</span>
               </Link>
             </>
           ) : null}
