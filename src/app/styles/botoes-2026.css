@@ -114,11 +114,11 @@
    Dez famílias quase iguais viram uma: `botao-secundario`, `botao-fraco`,
    `btn-acao-rapida`, `btn-perfil-acao`, `btn-sidebar-acao`, `btn-copiar-breve`,
    `btn-cracha-copiar`, `btn-cracha-link`, `btn-alvo-opcao`,
-   `btn-recorte-cancelar`. A borda fica TRANSPARENTE (não some) para nenhum
+   `btn-recorte-cancelar` (e o `edit-foto-botao` do envio de foto). A borda fica TRANSPARENTE (não some) para nenhum
    botão mudar de tamanho. Hover escurece um degrau, sem pintar de azul. */
 :root[data-theme] :is(.botao-secundario, .botao-fraco, .btn-acao-rapida, .btn-perfil-acao,
   .btn-sidebar-acao, .btn-copiar-breve, .btn-cracha-copiar, .btn-cracha-link,
-  .btn-alvo-opcao:not(.btn-alvo-opcao-ativo), .btn-recorte-cancelar) {
+  .btn-alvo-opcao:not(.btn-alvo-opcao-ativo), .btn-recorte-cancelar, .edit-foto-botao) {
   background: var(--surface-2);
   color: var(--text);
   border-color: transparent;
@@ -126,7 +126,7 @@
 }
 :root[data-theme] :is(.botao-secundario, .botao-fraco, .btn-acao-rapida, .btn-perfil-acao,
   .btn-sidebar-acao, .btn-copiar-breve, .btn-cracha-copiar, .btn-cracha-link,
-  .btn-alvo-opcao:not(.btn-alvo-opcao-ativo), .btn-recorte-cancelar):hover {
+  .btn-alvo-opcao:not(.btn-alvo-opcao-ativo), .btn-recorte-cancelar, .edit-foto-botao):hover {
   background: var(--surface-3);
   color: var(--text);
   border-color: transparent;
