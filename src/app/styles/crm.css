@@ -2667,7 +2667,8 @@ body:has(.login-tela-container) {
 
 .btn-salvar-destaque {
   box-shadow: 0 0 16px -2px var(--glow), 0 0 8px rgba(245, 158, 11, 0.4) !important;
-  animation: pulsoBotaoSalvar 2.5s infinite ease-in-out;
+  /* Uma vez, ao aparecer a pendência: loop infinito cansa e a barra já avisa. */
+  animation: pulsoBotaoSalvar 0.6s ease-in-out 1;
 }
 
 @keyframes pulsoBotaoSalvar {
