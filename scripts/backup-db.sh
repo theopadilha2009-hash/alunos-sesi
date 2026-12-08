@@ -56,7 +56,10 @@ DUMP="$BACKUP_DIR/$STAMP.dump"
 MANIFESTO="$BACKUP_DIR/$STAMP.json"
 
 # Só `public`: auth/storage do Supabase não são usados (login próprio, mídia no Blob).
-pg_dump --format=custom --schema=public --no-owner --no-privileges --file="$DUMP"
+# Grava em .parcial e só renomeia no fim: falha no meio não deixa .dump órfão.
+trap 'rm -f "$DUMP.parcial"' EXIT
+pg_dump --format=custom --schema=public --no-owner --no-privileges --file="$DUMP.parcial"
+mv "$DUMP.parcial" "$DUMP"
 
 # Prova de leitura: um dump truncado falha aqui, e aí não nasce manifesto.
 OBJETOS="$(pg_restore --list "$DUMP" | grep -cv '^;')"

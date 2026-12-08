@@ -35,7 +35,10 @@ seguir, e o backup passou a ser urgente.
 insert em `visitas_perfil`, índice em `usuarios.aluno_id`), conferida pela REST
 com a anon key e pelo fluxo real de `/api/visita` (201, depois 204).
 `scripts/backup-db.sh` → `~/Backups/alunos-sesi` (primeiro dump: 08/12, só seed).
-Backup ainda é **manual**: ninguém agendou.
+Agendado no Mac do Théo: `~/Library/LaunchAgents/com.alunos-sesi.backup.plist`
+roda todo dia 12:00 (ou no próximo despertar), log em `~/Backups/alunos-sesi/backup.log`.
+Lê o `SUPABASE_DB_URL` do `.env.local` — se o log mostrar `tenant not found`, o
+`.env.local` está com o projeto velho. Só roda com o Mac ligado: não é backup externo.
 
 **Texto original da pendência (referência):** conferir 026/027 em produção;
 migration 028 com `alunos_leitura` → `using (aprovado)` (antes, mover
