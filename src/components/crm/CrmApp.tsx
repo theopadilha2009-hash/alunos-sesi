@@ -1,6 +1,7 @@
 "use client";
 
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { logoutAction } from "@/app/acoes-crm";
 import { AlternadorTema } from "@/components/AlternadorTema";
 import { Selecao } from "@/components/Selecao";
@@ -9,8 +10,6 @@ import { Avatar } from "@/components/Avatar";
 import { CommandBar } from "@/components/CommandBar";
 import { CrachaModal } from "@/components/CrachaModal";
 import { PaginaOlisesi } from "@/components/crm/PaginaOlisesi";
-import { MeuPerfilModal } from "@/components/crm/MeuPerfilModal";
-import { PainelAdmIntegrado } from "@/components/crm/PainelAdmIntegrado";
 import { ModalPerfilBreve } from "@/components/crm/ModalPerfilBreve";
 import { PainelTabelaAlunos } from "@/components/PainelTabelaAlunos";
 import {
@@ -47,6 +46,15 @@ import type {
   SubmissaoDesafio,
   UsuarioSessao,
 } from "@/lib/tipos";
+
+// O editor de perfil (com o StickerCanvas) e o painel do ADM só abrem depois de
+// um clique e somam ~300 KB: fora do JS de boot do `/`, que também serve o login.
+const MeuPerfilModal = dynamic(() =>
+  import("@/components/crm/MeuPerfilModal").then((m) => m.MeuPerfilModal),
+);
+const PainelAdmIntegrado = dynamic(() =>
+  import("@/components/crm/PainelAdmIntegrado").then((m) => m.PainelAdmIntegrado),
+);
 
 type Props = {
   usuario: UsuarioSessao;
