@@ -172,9 +172,9 @@
 }
 
 .toggle-ativo {
-  background: color-mix(in srgb, var(--verde, #10b981) 18%, var(--surface-2));
-  border-color: var(--verde, #10b981);
-  color: var(--verde, #10b981);
+  background: color-mix(in srgb, var(--verde, var(--p-esmeralda-500)) 18%, var(--surface-2));
+  border-color: var(--verde, var(--p-esmeralda-500));
+  color: var(--verde, var(--p-esmeralda-500));
 }
 
 .toggle-destaque-ativo {

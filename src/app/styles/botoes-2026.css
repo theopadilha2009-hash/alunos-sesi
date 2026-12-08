@@ -54,7 +54,7 @@
 :root[data-theme] .btn-limpar-preview:hover,
 :root[data-theme] .btn-remover-sticker:hover {
   background: var(--perigo-forte);
-  color: #fff;
+  color: var(--p-branco);
   border-color: transparent;
 }
 :root[data-theme="dark"] .botao-perigo:hover,

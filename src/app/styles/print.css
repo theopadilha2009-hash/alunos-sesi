@@ -6,7 +6,7 @@
   }
 
   body {
-    background: #ffffff !important;
+    background: var(--p-branco) !important;
     color: #111111 !important;
     font-size: 11pt;
   }
@@ -45,7 +45,7 @@
 
   .secao-sala-bloco {
     border: 1px solid #ddd !important;
-    background: #fff !important;
+    background: var(--p-branco) !important;
     box-shadow: none !important;
     margin-bottom: 2cm !important;
     page-break-inside: avoid;
@@ -54,7 +54,7 @@
   .cabecalho-sala-bloco {
     background: #f4f4f4 !important;
     border-bottom: 2px solid #ccc !important;
-    color: #000 !important;
+    color: var(--p-preto) !important;
   }
 
   .tabela-alunos {

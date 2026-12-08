@@ -111,7 +111,7 @@ a.port-midia-link:focus-visible {
   padding: 1rem;
   border: 0;
   cursor: pointer;
-  color: #fff;
+  color: var(--p-branco);
   background-color: var(--surface-3);
   background-size: cover;
   background-position: center;
@@ -151,7 +151,7 @@ a.port-midia-link:focus-visible {
   transform: translate(-40%, -50%);
   border-style: solid;
   border-width: 10px 0 10px 17px;
-  border-color: transparent transparent transparent #fff;
+  border-color: transparent transparent transparent var(--p-branco);
 }
 
 .video-embed-rotulo {

@@ -123,7 +123,7 @@
   /* A cor da sala escurecida um passo para o branco ler por cima. */
   background: color-mix(in srgb, var(--sala-cor) 78%, black);
   border-color: color-mix(in srgb, var(--sala-cor) 78%, black);
-  color: #fff;
+  color: var(--p-branco);
 }
 
 .tb-chip-conta {
@@ -217,7 +217,7 @@
 @media (max-width: 720px) {
   .tabela-container,
   .adm-tabela-wrap {
-    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
-    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to right, var(--p-preto) calc(100% - 28px), transparent);
+    -webkit-mask-image: linear-gradient(to right, var(--p-preto) calc(100% - 28px), transparent);
   }
 }

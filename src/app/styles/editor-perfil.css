@@ -185,7 +185,7 @@
   border: 1px solid var(--line);
   border-radius: 50%;
   background: var(--cor, var(--surface-3));
-  color: #fff;
+  color: var(--p-branco);
   cursor: pointer;
   transition:
     transform 0.12s var(--ease),
@@ -256,7 +256,7 @@
   padding: 0.3rem 0.7rem;
   border-radius: 999px;
   background: rgba(0, 0, 0, 0.65);
-  color: #fff;
+  color: var(--p-branco);
   font-size: 0.72rem;
   font-weight: 700;
   text-align: center;

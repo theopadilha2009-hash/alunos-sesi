@@ -66,9 +66,9 @@
 /* ── Badge Turma (ex: DSM3) ─────────────────────────────────────────────── */
 
 .badge-cargo-turma {
-  background: color-mix(in srgb, var(--cor-turma, #38c7bd) 24%, rgba(15, 23, 42, 0.8));
+  background: color-mix(in srgb, var(--cor-turma, var(--p-turma-padrao)) 24%, rgba(15, 23, 42, 0.8));
   border: 0;
-  color: #ffffff;
+  color: var(--p-branco);
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
 }
 
@@ -94,7 +94,7 @@
 .badge-cargo-super-adm {
   background: rgba(245, 158, 11, 0.24);
   border: 0;
-  color: #fef08a;
+  color: var(--p-amarelo-200);
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
 }
 
@@ -114,7 +114,7 @@
 .badge-cargo-fixado {
   background: rgba(16, 185, 129, 0.24);
   border: 0;
-  color: #a7f3d0;
+  color: var(--p-esmeralda-200);
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
 }
 
@@ -124,7 +124,7 @@
 .badge-cargo-destaque {
   background: rgba(234, 179, 8, 0.24);
   border: 0;
-  color: #fef08a;
+  color: var(--p-amarelo-200);
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
 }
 
@@ -134,7 +134,7 @@
 .badge-cargo-extra {
   background: rgba(255, 255, 255, 0.12);
   border: 0;
-  color: #f1f5f9;
+  color: var(--p-slate-100);
   font-weight: 700;
   letter-spacing: 0.02em;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
@@ -170,7 +170,7 @@
 
 :root[data-theme="light"] .badge-cargo-super-adm {
   background: #fde8c4;
-  color: #92400e;
+  color: var(--p-ambar-800);
   text-shadow: none;
 }
 
@@ -184,14 +184,14 @@
 
 :root[data-theme="light"] .badge-cargo-fixado {
   background: #c6eee1;
-  color: #065f46;
+  color: var(--p-esmeralda-800);
   text-shadow: none;
 }
 
 
 :root[data-theme="light"] .badge-cargo-destaque {
   background: #faedc4;
-  color: #92400e;
+  color: var(--p-ambar-800);
   text-shadow: none;
 }
 
@@ -201,7 +201,7 @@
 :root[data-theme="light"] .badge-cargo-extra {
   background: #e7e8ea;
   border: 0;
-  color: #475569;
+  color: var(--p-slate-600);
   text-shadow: none;
 }
 
@@ -215,12 +215,12 @@
    calibrados nas seis cores de CORES_SALA (lib/cores.ts): o pior caso,
    amarelo, dá 5,5:1 parado e 5,1:1 no hover. */
 :root[data-theme="light"] .badge-cargo-turma {
-  background: color-mix(in srgb, var(--cor-turma, #38c7bd) 20%, #ffffff);
-  border-color: color-mix(in srgb, var(--cor-turma, #38c7bd) 50%, #ffffff);
-  color: color-mix(in srgb, var(--cor-turma, #38c7bd) 45%, #0f172a);
+  background: color-mix(in srgb, var(--cor-turma, var(--p-turma-padrao)) 20%, var(--p-branco));
+  border-color: color-mix(in srgb, var(--cor-turma, var(--p-turma-padrao)) 50%, var(--p-branco));
+  color: color-mix(in srgb, var(--cor-turma, var(--p-turma-padrao)) 45%, var(--p-slate-900));
   text-shadow: none;
 }
 
 :root[data-theme="light"] .badge-cargo-turma:hover {
-  background: color-mix(in srgb, var(--cor-turma, #38c7bd) 32%, #ffffff);
+  background: color-mix(in srgb, var(--cor-turma, var(--p-turma-padrao)) 32%, var(--p-branco));
 }
