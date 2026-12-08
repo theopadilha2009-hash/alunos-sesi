@@ -78,6 +78,10 @@
 /* A seleção própria (B12): substitui o <select> nativo. Seletor novo
    (.selecao*), escopado — não encosta em nada existente. */
 @import "./styles/selecao-2026.css";
+/* Um visual por papel de botão (primário, secundário, perigo, ícone). Depois
+   de todas as famílias e dos claro-*.css; antes do movimento, que precisa
+   continuar vencendo as transições. */
+@import "./styles/botoes-2026.css";
 /* prefers-reduced-motion para o app inteiro (crachá, crachá digital, estúdio,
    vitrine, adm). Só @media: não pinta nada sem a preferência ligada. FIM da
    cascata de propósito — precisa vencer a especificidade das famílias. */

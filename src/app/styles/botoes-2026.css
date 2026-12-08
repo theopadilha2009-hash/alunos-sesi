@@ -1,0 +1,156 @@
+/* ==========================================================================
+   botoes-2026.css — um visual por PAPEL de botão (escolha 1B, 2A, 3A, 4A do
+   protótipo de 08/12/2026). O app tinha ~40 classes de botão; aqui elas são
+   agrupadas por papel sem renomear nada no JSX.
+
+   Vem por ÚLTIMO na cascata e usa `:root[data-theme] .x` (0,3,0) de propósito:
+   empata com as regras `:root[data-theme="light"] .x` dos claro-*.css e ganha
+   pela ordem. As cores vêm dos tokens, então os dois temas saem daqui.
+   ========================================================================== */
+
+/* ── Defeitos que existiam antes da escolha ─────────────────────────────────
+   O `.botao` de b-visivel-2026.css impõe padding e fonte a TODA classe que
+   anda com ele — os botões "grandes" saíam do tamanho normal. */
+:root[data-theme] .botao.botao-primario-grande {
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+}
+:root[data-theme] .botao.btn-salvar-perfil-grande {
+  padding: 0.85rem 1.75rem;
+  font-size: 0.95rem;
+}
+:root[data-theme] .botao.btn-trocar-capa-mini,
+:root[data-theme] .botao.btn-remover-capa-mini {
+  min-height: 0;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.75rem;
+}
+
+/* ── 3A · Perigo: tingido no dia a dia ─────────────────────────────────────
+   Antes o "Remover o aluno" (`mini botao-perigo`) perdia o vermelho para o
+   `.mini` e parecia desligado (contraste 4,0 no claro). A confirmação final é
+   o `confirm()` do navegador, então não há vermelho cheio no app. */
+:root[data-theme="light"] {
+  --perigo-tinta: #fbe9e7;
+  --perigo-texto: #9b2a21;
+  --perigo-forte: #b8342a;
+}
+:root[data-theme="dark"] {
+  --perigo-tinta: rgb(226 104 94 / 0.16);
+  --perigo-texto: #f3a39b;
+  --perigo-forte: #e2685e;
+}
+:root[data-theme] .botao-perigo,
+:root[data-theme] .btn-remover-capa-mini,
+:root[data-theme] .btn-limpar-preview,
+:root[data-theme] .btn-remover-sticker {
+  background: var(--perigo-tinta);
+  color: var(--perigo-texto);
+  border-color: transparent;
+  font-weight: 700;
+}
+:root[data-theme] .botao-perigo:hover,
+:root[data-theme] .btn-remover-capa-mini:hover,
+:root[data-theme] .btn-limpar-preview:hover,
+:root[data-theme] .btn-remover-sticker:hover {
+  background: var(--perigo-forte);
+  color: #fff;
+  border-color: transparent;
+}
+:root[data-theme="dark"] .botao-perigo:hover,
+:root[data-theme="dark"] .btn-remover-capa-mini:hover,
+:root[data-theme="dark"] .btn-limpar-preview:hover,
+:root[data-theme="dark"] .btn-remover-sticker:hover {
+  color: #1a0705;
+}
+:root[data-theme] .btn-limpar-preview,
+:root[data-theme] .btn-remover-sticker {
+  border-radius: var(--raio-p);
+  padding: 0.3rem 0.65rem;
+}
+
+/* ── 1B · Primário com brilho (B15 da design-theo) ─────────────────────────
+   Junta `.botao` puro, `botao-primario`, `botao-primario-grande`,
+   `btn-cracha-download`, `btn-recorte-aplicar` e `olisesi-btn`.
+   No claro o gradiente só ESCURECE a partir do acento: clarear o canto de
+   cima derrubava o branco para 3,5:1. Medido no protótipo: 5,0 (claro) e
+   8,4 (escuro) no ponto mais claro. */
+:root[data-theme="light"] {
+  --botao-topo: var(--accent);
+  --botao-fundo: color-mix(in srgb, var(--accent) 76%, #000);
+}
+:root[data-theme="dark"] {
+  --botao-topo: color-mix(in srgb, var(--accent) 80%, #fff);
+  --botao-fundo: color-mix(in srgb, var(--accent) 78%, #000);
+}
+:root[data-theme] .botao:not(.botao-secundario, .botao-fraco, .btn-remover-capa-mini),
+:root[data-theme] .btn-cracha-download,
+:root[data-theme] .btn-recorte-aplicar,
+:root[data-theme] .olisesi-btn {
+  color: var(--on-accent);
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--botao-topo), var(--accent) 52%, var(--botao-fundo));
+  box-shadow:
+    0 10px 26px -10px color-mix(in srgb, var(--accent) 70%, transparent),
+    inset 0 1px 0 rgb(255 255 255 / 0.32);
+}
+:root[data-theme] .botao:not(.botao-secundario, .botao-fraco, .btn-remover-capa-mini):hover,
+:root[data-theme] .btn-cracha-download:hover,
+:root[data-theme] .btn-recorte-aplicar:hover,
+:root[data-theme] .olisesi-btn:hover {
+  color: var(--on-accent);
+  background: linear-gradient(135deg, var(--botao-topo), var(--accent) 52%, var(--botao-fundo));
+  filter: brightness(1.06);
+  box-shadow:
+    0 16px 32px -12px color-mix(in srgb, var(--accent) 75%, transparent),
+    inset 0 1px 0 rgb(255 255 255 / 0.32);
+}
+:root[data-theme] .botao:not(.botao-secundario, .botao-fraco, .btn-remover-capa-mini):focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+/* ── 2A · Secundário cinza cheio, sem borda ────────────────────────────────
+   Dez famílias quase iguais viram uma: `botao-secundario`, `botao-fraco`,
+   `btn-acao-rapida`, `btn-perfil-acao`, `btn-sidebar-acao`, `btn-copiar-breve`,
+   `btn-cracha-copiar`, `btn-cracha-link`, `btn-alvo-opcao`,
+   `btn-recorte-cancelar` (e o `edit-foto-botao` do envio de foto). A borda fica TRANSPARENTE (não some) para nenhum
+   botão mudar de tamanho. Hover escurece um degrau, sem pintar de azul. */
+:root[data-theme] :is(.botao-secundario, .botao-fraco, .btn-acao-rapida, .btn-perfil-acao,
+  .btn-sidebar-acao, .btn-copiar-breve, .btn-cracha-copiar, .btn-cracha-link,
+  .btn-alvo-opcao:not(.btn-alvo-opcao-ativo), .btn-recorte-cancelar, .edit-foto-botao) {
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: transparent;
+  box-shadow: none;
+}
+:root[data-theme] :is(.botao-secundario, .botao-fraco, .btn-acao-rapida, .btn-perfil-acao,
+  .btn-sidebar-acao, .btn-copiar-breve, .btn-cracha-copiar, .btn-cracha-link,
+  .btn-alvo-opcao:not(.btn-alvo-opcao-ativo), .btn-recorte-cancelar, .edit-foto-botao):hover {
+  background: var(--surface-3);
+  color: var(--text);
+  border-color: transparent;
+}
+/* Classe repetida de propósito: o :is() acima pesa (0,5,0) no hover. */
+:root[data-theme] .btn-sidebar-acao.btn-sidebar-logout.btn-sidebar-logout:hover {
+  color: var(--perigo-texto);
+  background: var(--perigo-tinta);
+}
+
+/* ── 4A · Pequeno e de ícone: cinza cheio ──────────────────────────────────
+   `mini` e `btn-deletar-item` eram contorno; `btn-acao-tabela` já era cheio.
+   Ficam todos cheios. O `mini` ligado (`aria-pressed`, filtro) e o
+   `botao-perigo` têm visual próprio e ficam de fora; as variantes coloridas
+   (`botao-aprovar`, `botao-cracha-acao`, `botao-ver-perfil-acao`) mantêm a cor
+   do texto, só trocam o contorno pelo fundo. */
+:root[data-theme] :is(.mini:not([aria-pressed="true"], .botao-perigo), .btn-deletar-item, .btn-micro) {
+  background: var(--surface-2);
+  border-color: transparent;
+}
+:root[data-theme] :is(.mini:not([aria-pressed="true"], .botao-perigo), .btn-deletar-item, .btn-micro):hover {
+  background: var(--surface-3);
+  border-color: transparent;
+}
+:root[data-theme] .btn-deletar-item:hover {
+  color: var(--perigo-forte);
+}
