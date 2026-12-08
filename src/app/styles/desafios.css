@@ -418,7 +418,7 @@
    ========================================================================== */
 
 /* ==========================================================================
-   claro-desafios.css — tema CLARO do domínio desafios (Mural de Desafios &
+   desafios.css (bloco claro) — tema CLARO do domínio desafios (Mural de Desafios &
    Hackathons). Tudo escopado em :root[data-theme="light"]; o fonte
    (src/app/styles/desafios.css:1-376) não é tocado — aqui só se dá destino
    aos literais que ele carrega quando o papel fica branco.

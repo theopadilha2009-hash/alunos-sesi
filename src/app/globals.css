@@ -34,13 +34,12 @@
    define tokens que nenhum import antigo define (--vermelho-sesi, --cor-destaque),
    então a posição não muda pixel nenhum — é só contrato de nome. */
 @import "./styles/tokens-2026.css";
-/* Etapa 2, fatia 2 — tema claro dos domínios órfãos. Cada arquivo só adiciona
-   regras escopadas em :root[data-theme="light"], então a posição não toca no
-   dark nem briga com os antigos (que não têm light próprio). Um arquivo por
-   domínio; se nascer domínio novo, nasce o claro dele aqui, não em outro lugar. */
+/* O tema claro de cada domínio mora no FIM do próprio arquivo (bloco
+   "TEMA CLARO"), não mais em claro-*.css separados (08/12/2026). Domínio novo
+   nasce com o claro dentro dele. */
 /* Etapa 2, fatia 3 — primitivos únicos: harmoniza a METRICA das famílias em
    dialeto (campo x3, chip x2, botao-secundario orfao) sem renomear nada no
-   JSX. Vem depois dos claros porque tambem carrega regras light proprias. */
+   JSX. Vem depois dos domínios porque tambem carrega regras light proprias. */
 @import "./styles/primitivos-2026.css";
 /* Etapa 2, fatia 4 — família .esq dos loading.tsx (seletor novo; o app nunca
    teve skeleton). */
@@ -54,7 +53,7 @@
 /* Etapa 2, fatia 8 — header do CRM sticky com blur (último item do QA da 7). */
 @import "./styles/b-header-2026.css";
 /* Ilhas de tema — o app abre no claro, o login fica escuro. Precisa vir por
-   último para vencer `claro-crm.css` (`.login-card`). */
+   último para vencer o bloco claro do `crm.css` (`.login-card`). */
 @import "./styles/ilhas-2026.css";
 /* Aba "Olimpíadas SESI" (substitui a reservada "Em construção", p10 do PDF).
    Seletor novo (.olisesi-*), então entra no FIM como os demais. */
@@ -72,7 +71,7 @@
    (.selecao*), escopado — não encosta em nada existente. */
 @import "./styles/selecao-2026.css";
 /* Um visual por papel de botão (primário, secundário, perigo, ícone). Depois
-   de todas as famílias e dos claro-*.css; antes do movimento, que precisa
+   de todas as famílias e dos blocos claros; antes do movimento, que precisa
    continuar vencendo as transições. */
 @import "./styles/botoes-2026.css";
 /* prefers-reduced-motion para o app inteiro (crachá, crachá digital, estúdio,

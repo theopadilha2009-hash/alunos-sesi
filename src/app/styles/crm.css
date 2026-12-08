@@ -4347,7 +4347,7 @@ body:has(.login-tela-container) {
    ========================================================================== */
 
 /* ==========================================================================
-   claro-crm.css — fatia de tema claro do domínio "crm" (src/app/styles/crm.css)
+   crm.css (bloco claro) — fatia de tema claro do domínio "crm" (src/app/styles/crm.css)
 
    O crm.css já é token-first na maior parte: sidebar, header, tabelas,
    painéis do editor, abas, banners de aviso (sucesso/erro/atenção) e todos os
@@ -4511,8 +4511,8 @@ body:has(.login-tela-container) {
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
 }
 
-/* O "Validado" e as estrelas já têm par AA de papel (`claro-cracha.css`,
-   `claro-crm.css`); sobre o scrim voltam ao par de ilha. */
+/* O "Validado" e as estrelas já têm par AA de papel (`cracha.css (bloco claro)`,
+   `crm.css (bloco claro)`); sobre o scrim voltam ao par de ilha. */
 :root[data-theme="light"] .breve-topo-com-banner .breve-link-validado {
   color: #34d399;
 }
@@ -4772,7 +4772,7 @@ body:has(.login-tela-container) {
 
 /* O painel do ADM (`PainelAdmIntegrado`, dentro do CRM) pinta quatro rótulos
    com o `--amarelo` CRU — que é cor de FUNDO, não de texto: sobre o tema claro
-   rende 1,83:1. Aqui entra o mesmo corte que o `claro-vitrine.css` já usa para
+   rende 1,83:1. Aqui entra o mesmo corte que o `vitrine.css (bloco claro)` já usa para
    o amarelo (42% da cor misturada ao `--text`), que passa AA nos três fundos
    claros — 6,07:1 no --bg, o menor dos três. `--amarelo` cru fica onde é fundo:
    as barras, bordas e os tints de `color-mix`. */

@@ -154,7 +154,7 @@
   letter-spacing: -0.03em;
   /* A cor morava INLINE no `Vitrine.tsx`, e por isso nenhum `claro-*.css`
      alcançava — no claro ficava em 1,83:1. Aqui é a base (escura, igual ao que o
-     inline fazia); o `claro-vitrine.css` traz o corte do claro. */
+     inline fazia); o `vitrine.css (bloco claro)` traz o corte do claro. */
   color: var(--amarelo);
 }
 
@@ -1410,7 +1410,7 @@ body::before {
    ========================================================================== */
 
 /* ==========================================================================
-   claro-vitrine.css — fatia CLARO do domínio "vitrine"
+   vitrine.css (bloco claro) — fatia CLARO do domínio "vitrine"
    (fontes: vitrine.css, vitrine-moderno.css, perfil-publico.css,
     editor-perfil.css — insignias.css não tem um literal que seja)
 
@@ -1433,7 +1433,7 @@ body::before {
    Decisões de design discutíveis (as que merecem revisão):
    a) o scrim do modal deixa de ser preto 0.78 e vira slate 0.45
       (sistema-b.css:192 --backdrop). A página continua legível embaixo do
-      modal — e é o mesmo valor que claro-curriculo.css já pôs no scrim do
+      modal — e é o mesmo valor que curriculo.css (bloco claro) já pôs no scrim do
       currículo; deixar os dois iguais evita duas caras no mesmo overlay.
    b) .botao-primario-grande perde o degradê ciano-azul no claro e vira
       --accent sólido. Branco sobre --ciano #3fc2bc é 2,15:1: o degradê só

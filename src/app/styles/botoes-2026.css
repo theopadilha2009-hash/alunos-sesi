@@ -4,7 +4,7 @@
    agrupadas por papel sem renomear nada no JSX.
 
    Vem por ÚLTIMO na cascata e usa `:root[data-theme] .x` (0,3,0) de propósito:
-   empata com as regras `:root[data-theme="light"] .x` dos claro-*.css e ganha
+   empata com as regras `:root[data-theme="light"] .x` dos blocos claros e ganha
    pela ordem. As cores vêm dos tokens, então os dois temas saem daqui.
    ========================================================================== */
 
