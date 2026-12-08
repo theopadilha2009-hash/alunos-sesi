@@ -12,11 +12,12 @@ Demonstração de **19/10/2026**, fechada nos PRs **#142**, **#144** e **#145**:
   erro explícito, mesmo contrato do e-mail. Instagram ganhou normalizador próprio.
 - **Seed `025`** (#142): 24 alunos demo (3 por turma) nas 8 turmas oficiais que
   estavam vazias + projetos/Instagram/competências nos 12 do seed 002. `DSM3`
-  (gente real) e auto-cadastros intocados. **Limpo em 08/12/2026** no projeto
-  `ggubodccagdpjbapgfbm`: os 24 `demo-*` e os 13 do seed 002 (todos de exemplo
-  após a restauração) foram apagados com backup antes (`~/Backups/alunos-sesi/
-  2026-12-08_180539.dump`). `usuarios.aluno_id` é `on delete set null`: o
-  `admin` (super_adm) perdeu o vínculo com o aluno de teste e segue entrando.
+  (gente real) e auto-cadastros intocados. **Ficam até o Théo fazer a demo**
+  (08/12/2026: apagados por engano e restaurados do backup
+  `~/Backups/alunos-sesi/2026-12-08_180539.dump` com `pg_restore -a -t alunos
+  -t visitas_perfil`). Ao apagar depois da demo: `usuarios.aluno_id` é
+  `on delete set null`, então o `admin` perde o vínculo com o aluno de teste
+  (Telor) e segue entrando como super_adm.
 - **Turmas com acento abriam 404** (#144): esta versão do Next entrega
   `params.nome` **percent-encoded** e `chaveDaSala` é só trim+caixa — `3ºB ·
   Robótica FLL`, `2ºA · Automação IoT` e `1ºA · Eletrotécnica` davam 404 desde
