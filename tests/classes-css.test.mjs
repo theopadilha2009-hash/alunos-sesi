@@ -91,7 +91,6 @@ const SEM_CSS = {
   "sticker-flutuante-hero": INLINE,
   "sticker-flutuante-perfil": INLINE,
   "sticker-flutuante-proj": INLINE,
-  "top-projetos-titulo-wrap": CAIXA,
   "vazio-suave": CAIXA,
 };
 
