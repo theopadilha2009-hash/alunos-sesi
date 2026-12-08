@@ -8,6 +8,7 @@
 - [O segundo app não foi definido](segundo-app-nao-definido.md) — o Théo falou em "dois apps"; só a Vitrine foi entregue
 - [O alternador de tema voltou](alternador-de-tema-voltou.md) — PR #147 (19/10): tinta da View Transitions + números que contam; R1 atualizada com a chave `sesi.tema.v2`, não desfeita
 - [A direção visual Frutiger Aero](direcao-visual-tabelas.md) — PR #150 + fix (19/10): o Frutiger completo foi rejeitado no mesmo dia ("ficou demais"); a direção real é flat simples, sem sombra — padrão em `.aba-tabelas` e `.tb-*`
+- [Supabase fora e pente fino de 08/12](supabase-fora-e-pente-fino-08-12.md) — o projeto novo também sumiu do DNS (provável pausa do Free, talvez o antigo também); #167–#169 no ar, RLS/backup esperam o restore
 - [Infra e deploy](infra-deploy.md) — onde o app está publicado, onde vivem as chaves e qual URL usar no smoke test
 - [Pendências de decisão](pendencias-de-decisao.md) — o gate de moderação é intencional e já foi removido uma vez; o que mais fechou e o que segue aberto
 - [As decisões são do Théo](decisoes-sao-do-theo.md) — neste projeto não há Ruan nem Daniel para decidir: recomendar e executar, não parar
