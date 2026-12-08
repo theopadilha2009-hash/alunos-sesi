@@ -21,8 +21,9 @@ Verificado em 2026-09-17, depois do primeiro deploy de produção:
   Descoberto em 2026-09-17 — antes disso eu tinha dito ao Théo que não havia
   integração, e estava errado.
 - **Repo**: https://github.com/theopadilha2009-hash/alunos-sesi (público).
-- **Supabase**: projeto `adzauecsqoxgnvidrcfm`, org `Templates`, região
-  `sa-east-1`. O schema é a sequência numerada de `src/sql/001…N`, e **cada
+- **Supabase**: projeto `ggubodccagdpjbapgfbm` desde 2026-12-08, org `sesi`
+  **da conta SESI do Théo** (o e-mail institucional de estudante), região
+  `sa-east-1` — histórico das trocas no fim desta nota. O schema é a sequência numerada de `src/sql/001…N`, e **cada
   mudança de schema é um arquivo novo** nessa pasta — nunca editar um já aplicado,
   porque o CI reproduz o banco do zero por ela (`scripts/checar-migrations.sh`) e
   o resultado tem que ser o mesmo nos dois caminhos. Aplicar em produção é
@@ -90,3 +91,32 @@ credencial.
   a API é por variável (`/env/<id>`).
 - **Os dados reais se perderam:** voltaram só o schema e o seed de demonstração
   (002 e 025). A vitrine mostrou 37 perfis, muitos `demo-*`.
+
+## 2026-12-08 — terceiro projeto, agora na conta SESI do Théo
+
+O `cqohdhkvosopzmqzmvkw` sumiu do mesmo jeito (NXDOMAIN + `tenant not found`). O
+token que o Théo passou em 08/12 é da **conta SESI dele** e só enxerga a org
+`sesi` `sujfhgdtjgdqghgkaysb`, que é **outra org** com o mesmo nome da
+`ydsdkwkuiocmeicqbfgd` de 04/11. Nem o `cqohdhkvosopzmqzmvkw` nem a org
+`Templates` aparecem nela, então não dá para dizer daqui se estão pausados em outra
+conta ou apagados.
+
+- **Projeto atual:** `ggubodccagdpjbapgfbm`, org `sesi` (`sujfhgdtjgdqghgkaysb`),
+  `sa-east-1`, Free, Postgres 17. Criado pela Management API.
+- O Théo tinha criado `angnirhiznxepvrrvwnx` em **`us-east-1`** minutos antes. Ficou
+  **pausado e vazio**: o Free permite 2 projetos ativos por dono, e região não muda
+  depois de criado (`us-east-1` somaria ~120 ms em cada ida e volta a partir do `gru1`).
+- **Pooler deste projeto é `aws-0-sa-east-1`** (testado: `aws-1` dá `tenant not
+  found`). O host muda por projeto: pegue em `GET /v1/projects/<ref>/config/database/pooler`.
+- 001–027 aplicadas pelo `/database/query`, uma por chamada, todas 201. RLS ligada nas
+  9 tabelas de `public`. Seed: 37 alunos, 13 salas, 4 desafios, `theo1234` super_adm
+  com `!bloqueado`.
+- Vercel: `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY` agora são tipo
+  **Config** (a CLI 66 recusa `NEXT_PUBLIC_*` como Secret, e Secret não vira Config:
+  é `env rm --confirm-name` + `env add`); `SUPABASE_SERVICE_ROLE_KEY` segue Secret.
+  Os três em Production, Preview e Development. Redeploy obrigatório: `NEXT_PUBLIC_*`
+  entra no bundle no build.
+
+**Why:** é a terceira vez que o banco some; o Free pausa com 7 dias sem uso e não
+existe backup. **How to apply:** se cair de novo, abra o dashboard da conta SESI
+(org `sesi`) antes de criar outro projeto — pausado se restaura com os dados.
