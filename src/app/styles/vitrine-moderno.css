@@ -571,8 +571,8 @@
   width: 90px;
   height: 90px;
   border-radius: 8px;
-  border: 2px solid #fff;
-  background: #fff;
+  border: 2px solid var(--p-branco);
+  background: var(--p-branco);
 }
 
 .qrcode-placeholder {
@@ -598,11 +598,11 @@
 }
 
 .botao-whats {
-  color: #25d366;
-  border-color: color-mix(in srgb, #25d366 40%, var(--line));
+  color: var(--p-whatsapp);
+  border-color: color-mix(in srgb, var(--p-whatsapp) 40%, var(--line));
 }
 
 .botao-whats:hover {
-  background: color-mix(in srgb, #25d366 12%, transparent);
+  background: color-mix(in srgb, var(--p-whatsapp) 12%, transparent);
 }
 

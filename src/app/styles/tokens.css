@@ -4,6 +4,43 @@
    a única fonte de verdade das cores, e o tema troca por [data-theme].
    ========================================================================== */
 
+/* Paleta fixa (08/12/2026): as cores que se repetiam escritas à mão nas
+   regras. Não muda com o tema nem com as ilhas — é só o nome do valor. Para a
+   cor acompanhar o tema use os tokens semânticos (--text, --surface, --accent). */
+:root {
+  --p-branco: #ffffff;
+  --p-preto: #000000;
+  --p-slate-900: #0f172a;
+  --p-slate-800: #1e293b;
+  --p-slate-600: #475569;
+  --p-slate-500: #64748b;
+  --p-slate-400: #94a3b8;
+  --p-slate-300: #cbd5e1;
+  --p-slate-200: #e2e8f0;
+  --p-slate-100: #f1f5f9;
+  --p-esmeralda-800: #065f46;
+  --p-esmeralda-500: #10b981;
+  --p-esmeralda-400: #34d399;
+  --p-esmeralda-200: #a7f3d0;
+  --p-teal-700: #0f766e;
+  --p-teal-400: #2dd4bf;
+  --p-ceu-400: #38bdf8;
+  --p-ambar-800: #92400e;
+  --p-ambar-500: #f59e0b;
+  --p-ambar-400: #fbbf24;
+  --p-amarelo-700: #a16207;
+  --p-amarelo-200: #fef08a;
+  --p-azul-sesi: #02609e;
+  --p-azul-link: #3880ec;
+  --p-tinta-escura: #0b1418;
+  --p-turma-padrao: #38c7bd;
+  --p-linkedin: #0a66c2;
+  --p-instagram: #e1306c;
+  --p-whatsapp: #25d366;
+  --p-github-azul: #58a6ff;
+  --p-github-vermelho: #ff7b72;
+}
+
 :root {
   /* as quatro cores do símbolo + os azuis institucionais */
   --ciano: #3fc2bc;

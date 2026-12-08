@@ -806,8 +806,8 @@ body:has(.login-tela-container) {
 }
 
 .pes-ig:hover {
-  color: #e1306c;
-  border-color: #e1306c;
+  color: var(--p-instagram);
+  border-color: var(--p-instagram);
 }
 
 .card-port-galeria {
@@ -840,7 +840,7 @@ body:has(.login-tela-container) {
   font-weight: 800;
   padding: 0.05rem 0.3rem;
   border-radius: 3px;
-  color: #fff;
+  color: var(--p-branco);
 }
 
 .card-port-projetos-resumo {
@@ -1013,7 +1013,7 @@ body:has(.login-tela-container) {
 .criacao-rodape .link-ext:hover {
   background: color-mix(in srgb, var(--accent) 24%, transparent);
   border-color: var(--accent);
-  color: #ffffff;
+  color: var(--p-branco);
   transform: translateY(-1px);
   box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 25%, transparent);
 }
@@ -1031,7 +1031,7 @@ body:has(.login-tela-container) {
   gap: 0.35rem;
   font-size: 0.8rem;
   font-weight: 700;
-  color: #f1f5f9;
+  color: var(--p-slate-100);
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.18);
   padding: 0.45rem 0.95rem;
@@ -1043,7 +1043,7 @@ body:has(.login-tela-container) {
 .btn-ver-autor:hover {
   background: rgba(255, 255, 255, 0.18);
   border-color: rgba(255, 255, 255, 0.45);
-  color: #ffffff;
+  color: var(--p-branco);
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
@@ -1226,7 +1226,7 @@ body:has(.login-tela-container) {
   padding: 0.25rem 0.4rem;
   background: rgb(0 0 0 / 0.8);
   font-size: 0.64rem;
-  color: #fff;
+  color: var(--p-branco);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1241,7 +1241,7 @@ body:has(.login-tela-container) {
   border-radius: 50%;
   border: none;
   background: var(--vermelho);
-  color: #fff;
+  color: var(--p-branco);
   font-size: 0.7rem;
   cursor: pointer;
   display: grid;
@@ -1689,40 +1689,40 @@ body:has(.login-tela-container) {
 
 /* Badge Oficial do LinkedIn */
 .badge-linkedin {
-  background: color-mix(in srgb, #0a66c2 18%, var(--surface-2));
-  color: #0a66c2;
-  border: 1px solid color-mix(in srgb, #0a66c2 45%, var(--line));
+  background: color-mix(in srgb, var(--p-linkedin) 18%, var(--surface-2));
+  color: var(--p-linkedin);
+  border: 1px solid color-mix(in srgb, var(--p-linkedin) 45%, var(--line));
 }
 
 .badge-linkedin .in-icone {
-  color: #0a66c2;
+  color: var(--p-linkedin);
 }
 
 .badge-linkedin:hover {
-  background: #0a66c2;
-  color: #ffffff;
-  border-color: #0a66c2;
+  background: var(--p-linkedin);
+  color: var(--p-branco);
+  border-color: var(--p-linkedin);
   box-shadow: 0 4px 12px -2px rgba(10, 102, 194, 0.45);
 }
 
 .badge-linkedin:hover .in-icone {
-  color: #ffffff;
+  color: var(--p-branco);
 }
 
 :root[data-theme="dark"] .badge-linkedin {
-  background: color-mix(in srgb, #0a66c2 22%, var(--surface-2));
-  color: #3880ec;
-  border-color: color-mix(in srgb, #3880ec 50%, var(--line));
+  background: color-mix(in srgb, var(--p-linkedin) 22%, var(--surface-2));
+  color: var(--p-azul-link);
+  border-color: color-mix(in srgb, var(--p-azul-link) 50%, var(--line));
 }
 :root[data-theme="dark"] .badge-linkedin .in-icone {
-  color: #3880ec;
+  color: var(--p-azul-link);
 }
 :root[data-theme="dark"] .badge-linkedin:hover {
-  background: #0a66c2;
-  color: #ffffff;
+  background: var(--p-linkedin);
+  color: var(--p-branco);
 }
 :root[data-theme="dark"] .badge-linkedin:hover .in-icone {
-  color: #ffffff;
+  color: var(--p-branco);
 }
 
 /* Badge Oficial do GitHub */
@@ -1738,13 +1738,13 @@ body:has(.login-tela-container) {
 
 .badge-github:hover {
   background: #24292e;
-  color: #ffffff;
+  color: var(--p-branco);
   border-color: #24292e;
   box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.5);
 }
 
 .badge-github:hover .gh-icone {
-  color: #ffffff;
+  color: var(--p-branco);
 }
 
 :root[data-theme="dark"] .badge-github {
@@ -1754,24 +1754,24 @@ body:has(.login-tela-container) {
 }
 :root[data-theme="dark"] .badge-github:hover {
   background: #21262d;
-  color: #58a6ff;
-  border-color: #58a6ff;
+  color: var(--p-github-azul);
+  border-color: var(--p-github-azul);
   box-shadow: 0 4px 14px -3px rgba(88, 166, 255, 0.35);
 }
 :root[data-theme="dark"] .badge-github:hover .gh-icone {
-  color: #58a6ff;
+  color: var(--p-github-azul);
 }
 
 /* Badge Instagram */
 .badge-instagram {
-  background: color-mix(in srgb, #e1306c 14%, var(--surface-2));
-  color: #e1306c;
-  border: 1px solid color-mix(in srgb, #e1306c 40%, var(--line));
+  background: color-mix(in srgb, var(--p-instagram) 14%, var(--surface-2));
+  color: var(--p-instagram);
+  border: 1px solid color-mix(in srgb, var(--p-instagram) 40%, var(--line));
 }
 
 .badge-instagram:hover {
   background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
-  color: #ffffff;
+  color: var(--p-branco);
   border-color: transparent;
 }
 
@@ -1781,41 +1781,41 @@ body:has(.login-tela-container) {
    O endereço inteiro aparece no texto de propósito: é o domínio que prova o
    vínculo, e encurtá-lo para "E-mail" mataria o motivo do campo existir. */
 .badge-email {
-  background: color-mix(in srgb, #0f766e 14%, var(--surface-2));
-  color: #0f766e;
-  border: 1px solid color-mix(in srgb, #0f766e 40%, var(--line));
+  background: color-mix(in srgb, var(--p-teal-700) 14%, var(--surface-2));
+  color: var(--p-teal-700);
+  border: 1px solid color-mix(in srgb, var(--p-teal-700) 40%, var(--line));
 }
 
 .badge-email .em-icone {
-  color: #0f766e;
+  color: var(--p-teal-700);
 }
 
 .badge-email:hover {
-  background: #0f766e;
-  color: #ffffff;
-  border-color: #0f766e;
+  background: var(--p-teal-700);
+  color: var(--p-branco);
+  border-color: var(--p-teal-700);
   box-shadow: 0 4px 12px -2px rgba(15, 118, 110, 0.45);
 }
 
 .badge-email:hover .em-icone {
-  color: #ffffff;
+  color: var(--p-branco);
 }
 
 :root[data-theme="dark"] .badge-email {
   background: color-mix(in srgb, #14b8a6 20%, var(--surface-2));
-  color: #2dd4bf;
-  border-color: color-mix(in srgb, #2dd4bf 45%, var(--line));
+  color: var(--p-teal-400);
+  border-color: color-mix(in srgb, var(--p-teal-400) 45%, var(--line));
 }
 :root[data-theme="dark"] .badge-email .em-icone {
-  color: #2dd4bf;
+  color: var(--p-teal-400);
 }
 :root[data-theme="dark"] .badge-email:hover {
-  background: #0f766e;
-  color: #ffffff;
-  border-color: #0f766e;
+  background: var(--p-teal-700);
+  color: var(--p-branco);
+  border-color: var(--p-teal-700);
 }
 :root[data-theme="dark"] .badge-email:hover .em-icone {
-  color: #ffffff;
+  color: var(--p-branco);
 }
 
 /* Aviso de moderação no topo do CRM. */
@@ -2545,7 +2545,7 @@ body:has(.login-tela-container) {
   border-radius: 18px;
   background: color-mix(in srgb, var(--accent) 30%, #101c2a);
   border: 2px solid var(--accent);
-  color: #ffffff;
+  color: var(--p-branco);
   font-family: var(--fonte-titulo);
   font-size: 1.8rem;
   font-weight: 800;
@@ -2559,7 +2559,7 @@ body:has(.login-tela-container) {
   width: 14px;
   height: 14px;
   border-radius: 999px;
-  background: #10b981;
+  background: var(--p-esmeralda-500);
   border: 2px solid #0d1926;
 }
 
@@ -2583,7 +2583,7 @@ body:has(.login-tela-container) {
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #94a3b8;
+  color: var(--p-slate-400);
 }
 
 .hero-banner-tag-sala {
@@ -2591,7 +2591,7 @@ body:has(.login-tela-container) {
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.15);
-  color: #f1f5f9;
+  color: var(--p-slate-100);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -2601,7 +2601,7 @@ body:has(.login-tela-container) {
   font-size: 2.2rem;
   font-weight: 800;
   letter-spacing: -0.03em;
-  color: #ffffff;
+  color: var(--p-branco);
   margin: 0;
   line-height: 1.15;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9), 0 0 2px rgba(0, 0, 0, 0.95);
@@ -2620,7 +2620,7 @@ body:has(.login-tela-container) {
   align-items: center;
   gap: 0.4rem;
   font-size: 0.84rem;
-  color: #cbd5e1;
+  color: var(--p-slate-300);
   font-weight: 600;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
 }
@@ -3243,7 +3243,7 @@ body:has(.login-tela-container) {
   position: relative;
   width: 100%;
   height: 140px;
-  background: #000;
+  background: var(--p-preto);
 }
 
 .galeria-card-img {
@@ -3261,7 +3261,7 @@ body:has(.login-tela-container) {
   border-radius: 999px;
   background: rgba(0, 0, 0, 0.7);
   border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #fff;
+  color: var(--p-branco);
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -3535,7 +3535,7 @@ body:has(.login-tela-container) {
   background: transparent;
   border: none;
   outline: none;
-  color: var(--text, #f1f5f9);
+  color: var(--text, var(--p-slate-100));
   font-family: inherit;
   font-size: 0.82rem;
   font-weight: 600;
@@ -3545,8 +3545,8 @@ body:has(.login-tela-container) {
 }
 
 .adm-select-sala option {
-  background: #0f172a;
-  color: #f1f5f9;
+  background: var(--p-slate-900);
+  color: var(--p-slate-100);
   font-weight: 500;
   padding: 0.4rem;
 }
@@ -3569,7 +3569,7 @@ body:has(.login-tela-container) {
   background: rgba(11, 20, 24, 0.82);
   backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.22);
-  color: #ffffff;
+  color: var(--p-branco);
   font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
@@ -3593,19 +3593,19 @@ body:has(.login-tela-container) {
 .btn-hero-banner-remover:hover {
   background: rgba(220, 38, 38, 0.45);
   border-color: var(--vermelho);
-  color: #ffffff;
+  color: var(--p-branco);
 }
 
 .btn-hero-banner-ajuste-auto {
   background: color-mix(in srgb, var(--accent) 20%, transparent);
   border-color: color-mix(in srgb, var(--accent) 45%, transparent);
-  color: #a7f3d0;
+  color: var(--p-esmeralda-200);
 }
 
 .btn-hero-banner-ajuste-auto:hover {
   background: color-mix(in srgb, var(--accent) 35%, transparent);
   border-color: var(--accent);
-  color: #ffffff;
+  color: var(--p-branco);
 }
 
 .perfil-hero-identidade {
@@ -3760,7 +3760,7 @@ body:has(.login-tela-container) {
   overflow: hidden;
   border: 2px solid var(--accent);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-  background: #000;
+  background: var(--p-preto);
 }
 
 .canvas-recorte-preview {
@@ -3916,7 +3916,7 @@ body:has(.login-tela-container) {
 
 .btn-ajuste-automatico:hover {
   background: var(--accent);
-  color: #000;
+  color: var(--p-preto);
 }
 
 .modal-recorte-rodape {
@@ -3952,7 +3952,7 @@ body:has(.login-tela-container) {
   border-radius: 9px;
   border: 0;
   background: var(--accent);
-  color: #0b1418;
+  color: var(--p-tinta-escura);
   font-size: 0.84rem;
   font-weight: 800;
   cursor: pointer;
@@ -4056,13 +4056,13 @@ body:has(.login-tela-container) {
 .dropzone-titulo {
   font-size: 0.88rem;
   font-weight: 700;
-  color: #f1f5f9;
+  color: var(--p-slate-100);
   margin-bottom: 0.2rem;
 }
 
 .dropzone-sub {
   font-size: 0.76rem;
-  color: var(--dim, #94a3b8);
+  color: var(--dim, var(--p-slate-400));
 }
 
 .dropzone-divisor-ou {
@@ -4086,7 +4086,7 @@ body:has(.login-tela-container) {
   padding: 0 0.75rem;
   font-size: 0.72rem;
   font-weight: 600;
-  color: var(--dim, #94a3b8);
+  color: var(--dim, var(--p-slate-400));
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -4149,7 +4149,7 @@ body:has(.login-tela-container) {
 
 .btn-remover-capa-mini:hover {
   background: rgba(239, 68, 68, 0.35);
-  color: #fff;
+  color: var(--p-branco);
 }
 
 /* ── Conteúdo compacto (Portfólio e Projetos) ─────────────────────────────
@@ -4514,7 +4514,7 @@ body:has(.login-tela-container) {
 /* O "Validado" e as estrelas já têm par AA de papel (`cracha.css (bloco claro)`,
    `crm.css (bloco claro)`); sobre o scrim voltam ao par de ilha. */
 :root[data-theme="light"] .breve-topo-com-banner .breve-link-validado {
-  color: #34d399;
+  color: var(--p-esmeralda-400);
 }
 
 :root[data-theme="light"] .breve-topo-com-banner .breve-estrelas {
@@ -4540,21 +4540,21 @@ body:has(.login-tela-container) {
 :root[data-theme="light"] .breve-topo-com-banner .badge-cargo-fixado {
   background: rgba(16, 185, 129, 0.24);
   border-color: rgba(16, 185, 129, 0.65);
-  color: #a7f3d0;
+  color: var(--p-esmeralda-200);
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
 }
 
 :root[data-theme="light"] .breve-topo-com-banner .badge-cargo-destaque {
   background: rgba(234, 179, 8, 0.24);
   border-color: rgba(234, 179, 8, 0.65);
-  color: #fef08a;
+  color: var(--p-amarelo-200);
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
 }
 
 :root[data-theme="light"] .breve-topo-com-banner .badge-cargo-super-adm {
   background: rgba(245, 158, 11, 0.24);
   border-color: rgba(245, 158, 11, 0.65);
-  color: #fef08a;
+  color: var(--p-amarelo-200);
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
 }
 
@@ -4568,7 +4568,7 @@ body:has(.login-tela-container) {
 :root[data-theme="light"] .breve-topo-com-banner .badge-cargo-extra {
   background: rgba(255, 255, 255, 0.12);
   border-color: rgba(255, 255, 255, 0.3);
-  color: #f1f5f9;
+  color: var(--p-slate-100);
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
 }
 
@@ -4582,7 +4582,7 @@ body:has(.login-tela-container) {
 /* src: crm.css:3867-3873 — .viewport-loading-overlay: mesma lógica, overlay
    preto 0.7 sobre o palco de recorte; --dim do claro some no preto. */
 :root[data-theme="light"] .viewport-loading-overlay {
-  color: #94a3b8;
+  color: var(--p-slate-400);
 }
 
 /* ── ILHAS ESCURAS QUE CONTINUAM ESCURAS NO CLARO (pin de tokens) ────
@@ -4637,7 +4637,7 @@ body:has(.login-tela-container) {
    fundo var(--surface); #fde68a foi desenhado para scrim escuro (o do herói).
    Âmbar profundo, 7.6:1 sobre branco. O !important espelha o do fonte. */
 :root[data-theme="light"] .alerta-alteracoes-pendentes {
-  color: #92400e !important;
+  color: var(--p-ambar-800) !important;
   text-shadow: none;
 }
 
@@ -4735,7 +4735,7 @@ body:has(.login-tela-container) {
 
 :root[data-theme="light"] .crm-aviso-moderacao strong {
   /* src: crm.css:1748 — color var(--amarelo) sobre caixa claro-mix */
-  color: #a16207;
+  color: var(--p-amarelo-700);
 }
 
 :root[data-theme="light"] .alerta-banner.alerta-sucesso svg {
@@ -4757,17 +4757,17 @@ body:has(.login-tela-container) {
 
 :root[data-theme="light"] .alerta-banner.alerta-atencao svg {
   /* src: crm.css:1801 — ícone var(--amarelo), o caso 1,9:1 */
-  color: #a16207;
+  color: var(--p-amarelo-700);
 }
 
 :root[data-theme="light"] .erros-importacao-lista li::marker {
   /* src: crm.css:1829 — bullet var(--amarelo) sobre papel */
-  color: #a16207;
+  color: var(--p-amarelo-700);
 }
 
 :root[data-theme="light"] .breve-estrelas {
   /* src: crm.css:1347 — ★ var(--amarelo) dentro do modal-breve (papel) */
-  color: #a16207;
+  color: var(--p-amarelo-700);
 }
 
 /* O painel do ADM (`PainelAdmIntegrado`, dentro do CRM) pinta quatro rótulos

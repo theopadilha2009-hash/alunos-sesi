@@ -38,7 +38,7 @@
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.2);
   background: #111a22;
-  color: #ffffff;
+  color: var(--p-branco);
   font-size: 1rem;
   cursor: pointer;
   box-shadow: 0 6px 16px rgb(0 0 0 / 0.5);
@@ -47,7 +47,7 @@
 
 .cracha-fechar:hover {
   background: var(--vermelho);
-  color: #fff;
+  color: var(--p-branco);
   border-color: var(--vermelho);
 }
 
@@ -56,11 +56,11 @@
   --text: #ffffff !important;
   --dim: #f1f5f9 !important;
   --faint: #cbd5e1 !important;
-  color: #ffffff !important;
+  color: var(--p-branco) !important;
   position: relative;
   width: 100%;
   border-radius: 24px;
-  border: 1.5px solid color-mix(in srgb, var(--sala-cor, #38c7bd) 45%, rgba(255, 255, 255, 0.25));
+  border: 1.5px solid color-mix(in srgb, var(--sala-cor, var(--p-turma-padrao)) 45%, rgba(255, 255, 255, 0.25));
   background: linear-gradient(
     155deg,
     #111c2a 0%,
@@ -70,7 +70,7 @@
   padding: 1.85rem 1.65rem;
   box-shadow:
     0 25px 65px -10px rgba(0, 0, 0, 0.8),
-    0 0 30px -5px color-mix(in srgb, var(--sala-cor, #38c7bd) 35%, transparent),
+    0 0 30px -5px color-mix(in srgb, var(--sala-cor, var(--p-turma-padrao)) 35%, transparent),
     inset 0 1px 1px rgba(255, 255, 255, 0.25);
   overflow: hidden;
   will-change: transform;
@@ -90,7 +90,7 @@
   background: radial-gradient(
     circle at var(--glare-x, 50%) var(--glare-y, 50%),
     rgba(255, 255, 255, 0.25) 0%,
-    color-mix(in srgb, var(--sala-cor, #38c7bd) 25%, transparent) 35%,
+    color-mix(in srgb, var(--sala-cor, var(--p-turma-padrao)) 25%, transparent) 35%,
     transparent 65%
   );
   opacity: 0.2;
@@ -111,7 +111,7 @@
 }
 
 .cracha-card .cracha-nome {
-  color: #ffffff !important;
+  color: var(--p-branco) !important;
   font-size: 1.35rem !important;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -119,7 +119,7 @@
 }
 
 .cracha-card .cracha-logo-texto {
-  color: #ffffff !important;
+  color: var(--p-branco) !important;
   font-weight: 800;
 }
 
@@ -131,7 +131,7 @@
 }
 
 .cracha-card .cracha-bio {
-  color: #e2e8f0 !important;
+  color: var(--p-slate-200) !important;
   font-size: 0.85rem;
   line-height: 1.5;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
@@ -139,22 +139,22 @@
 
 .cracha-card .cracha-sala-pill {
   background: rgba(255, 255, 255, 0.14) !important;
-  color: #ffffff !important;
+  color: var(--p-branco) !important;
   border: 1px solid rgba(255, 255, 255, 0.25) !important;
   font-weight: 700;
 }
 
 .cracha-card .tag-habilidade {
   background: rgba(15, 23, 42, 0.75) !important;
-  color: #f1f5f9 !important;
-  border: 1px solid color-mix(in srgb, var(--cor-tag, #38c7bd) 45%, rgba(255, 255, 255, 0.2)) !important;
+  color: var(--p-slate-100) !important;
+  border: 1px solid color-mix(in srgb, var(--cor-tag, var(--p-turma-padrao)) 45%, rgba(255, 255, 255, 0.2)) !important;
   font-weight: 600;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
 }
 
 .cracha-card .cracha-estrela-badge {
-  background: #f59e0b !important;
-  color: #0b1418 !important;
+  background: var(--p-ambar-500) !important;
+  color: var(--p-tinta-escura) !important;
   font-weight: 800;
   display: inline-flex;
   align-items: center;
@@ -162,16 +162,16 @@
 }
 
 .cracha-card .cracha-qr-dica {
-  color: #94a3b8 !important;
+  color: var(--p-slate-400) !important;
 }
 
 .cracha-card .cracha-matricula-texto {
-  color: #cbd5e1 !important;
+  color: var(--p-slate-300) !important;
   font-family: monospace;
 }
 
 .cracha-card .cracha-codigo-barras .barra {
-  background: #e2e8f0 !important;
+  background: var(--p-slate-200) !important;
 }
 
 .cracha-furo {
@@ -263,7 +263,7 @@
   font-family: var(--fonte-titulo);
   font-size: 1.6rem;
   font-weight: 800;
-  color: #fff;
+  color: var(--p-branco);
   box-shadow: 0 0 20px -5px var(--sala-cor, var(--accent));
 }
 
@@ -273,7 +273,7 @@
   left: 50%;
   transform: translateX(-50%);
   background: #f3b544;
-  color: #0b1418;
+  color: var(--p-tinta-escura);
   font-size: 0.68rem;
   font-weight: 800;
   padding: 0.1rem 0.45rem;
@@ -384,8 +384,8 @@
   width: 76px;
   height: 76px;
   border-radius: 8px;
-  border: 2px solid #fff;
-  background: #fff;
+  border: 2px solid var(--p-branco);
+  background: var(--p-branco);
   padding: 2px;
 }
 
@@ -648,7 +648,7 @@
      PerfilInterativo.tsx:301, página de papel): #34d399 sobre o alpha
      0,12 em branco dá 1,7:1. #065f46 sobre a mesma tinta mint passa 6,5:1,
      e a borda acompanha o precedente de cracha-digital.css:731 */
-  color: #065f46;
+  color: var(--p-esmeralda-800);
   border-color: rgba(6, 95, 70, 0.35);
 }
 
@@ -656,7 +656,7 @@
   /* src: cracha-digital.css:847 — .breve-link-validado
      (ModalPerfilBreve.tsx:253): o mesmo #34d399 como LINK sobre --surface
      branco é texto de 0,72rem invisível; desce ao verde do par AA */
-  color: #065f46;
+  color: var(--p-esmeralda-800);
 }
 
 :root[data-theme="light"] .endorsement-pill:hover {
@@ -675,14 +675,14 @@
      ilha: objeto autocontido claro boiando em página-preta. Dentro de ilha,
      o objeto veste a ilha — volta o par dark original, literal. Específico
      (0,4,0) > override-papel do fonte (0,3,0); ordem de import não importa. */
-  color: #fbbf24;
+  color: var(--p-ambar-400);
   background: rgba(245, 158, 11, 0.12);
   border-color: rgba(245, 158, 11, 0.35);
 }
 
 :root[data-theme="light"] .validar-documento-layout .selo-fixado {
   /* src: vitrine.css:401-412 (isla) — idem, esmeralda */
-  color: #34d399;
+  color: var(--p-esmeralda-400);
   background: rgba(16, 185, 129, 0.12);
   border-color: rgba(16, 185, 129, 0.35);
 }

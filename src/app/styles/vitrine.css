@@ -400,7 +400,7 @@
 .selo-destaque {
   background: rgba(245, 158, 11, 0.12);
   border: 0;
-  color: #fbbf24;
+  color: var(--p-ambar-400);
   box-shadow: none;
   text-shadow: none;
 }
@@ -408,7 +408,7 @@
 .selo-fixado {
   background: rgba(16, 185, 129, 0.12);
   border: 0;
-  color: #34d399;
+  color: var(--p-esmeralda-400);
   box-shadow: none;
   text-shadow: none;
 }
@@ -420,7 +420,7 @@
    6,25:1. No escuro nada muda, e as cores originais dão 7,06:1 e 6,24:1 lá. */
 :root[data-theme="light"] .selo-destaque {
   background: #fef3e2;
-  color: #92400e;
+  color: var(--p-ambar-800);
 }
 
 :root[data-theme="light"] .selo-destaque:hover {
@@ -429,7 +429,7 @@
 
 :root[data-theme="light"] .selo-fixado {
   background: #e2f7f0;
-  color: #065f46;
+  color: var(--p-esmeralda-800);
 }
 
 :root[data-theme="light"] .selo-fixado:hover {
@@ -694,7 +694,7 @@
    --vermelho de dado de sala, só a tinta deste botão. */
 .botao-perigo {
   background: #b8342a;
-  color: #fff;
+  color: var(--p-branco);
   border-color: transparent;
 }
 

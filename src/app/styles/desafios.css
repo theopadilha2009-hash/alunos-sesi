@@ -35,7 +35,7 @@
   letter-spacing: 0.08em;
   padding: 0.25rem 0.65rem;
   background: rgba(245, 158, 11, 0.15);
-  color: #fbbf24;
+  color: var(--p-ambar-400);
   border: 1px solid rgba(245, 158, 11, 0.3);
   border-radius: 999px;
   text-transform: uppercase;
@@ -44,7 +44,7 @@
 .mural-titulo {
   font-size: var(--fs-700);
   font-weight: 800;
-  color: #ffffff;
+  color: var(--p-branco);
   margin: 0 0 0.6rem;
   line-height: 1.25;
 }
@@ -97,7 +97,7 @@
 
 .btn-filtro-ativo {
   background: var(--vermelho-sesi) !important;
-  color: #ffffff !important;
+  color: var(--p-branco) !important;
   border-color: var(--vermelho-sesi) !important;
 }
 
@@ -141,7 +141,7 @@
   font-weight: 800;
   padding: 0.25rem 0.65rem;
   background: rgba(14, 165, 233, 0.15);
-  color: #38bdf8;
+  color: var(--p-ceu-400);
   border-radius: 6px;
   letter-spacing: 0.04em;
 }
@@ -227,7 +227,7 @@
 }
 
 .recompensa-icone-wrap {
-  color: #fbbf24;
+  color: var(--p-ambar-400);
   flex-shrink: 0;
 }
 
@@ -246,7 +246,7 @@
 .recompensa-nome {
   font-size: 0.84rem;
   font-weight: 800;
-  color: #fbbf24;
+  color: var(--p-ambar-400);
 }
 
 .desafio-card-footer {
@@ -479,7 +479,7 @@
    #f59e0b, os MESMOS canais do tint de fundo rgba(245,158,11,…) da linha 37 —
    chip e tinta ficam na mesma cor, e a categoria não é apagada. */
 :root[data-theme="light"] .mural-tag-hackathon {
-  color: color-mix(in srgb, #f59e0b 52%, var(--text));
+  color: color-mix(in srgb, var(--p-ambar-500) 52%, var(--text));
 }
 
 /* ── Cards do grid: sombras e borda de hover ──────────────────────────────── */
@@ -513,12 +513,12 @@
 :root[data-theme="light"] .recompensa-icone-wrap {
   /* src: desafios.css:226 — .recompensa-icone-wrap: #fbbf24 sobre o box âmbar
      1,7:1; ícone precisa de 3:1 e pega os mesmos 5,4:1 do texto ao lado */
-  color: color-mix(in srgb, #f59e0b 52%, var(--text));
+  color: color-mix(in srgb, var(--p-ambar-500) 52%, var(--text));
 }
 
 /* src: desafios.css:245 — .recompensa-nome: idem à linha acima (13px bold) */
 :root[data-theme="light"] .recompensa-nome {
-  color: color-mix(in srgb, #f59e0b 52%, var(--text));
+  color: color-mix(in srgb, var(--p-ambar-500) 52%, var(--text));
 }
 
 /* src: desafios.css:332 — .mural-envio-aprovado: o token var(--verde) é tinta

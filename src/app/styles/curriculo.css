@@ -51,7 +51,7 @@
 .curriculo-top-titulo {
   font-size: 0.9rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--p-branco);
 }
 
 .curriculo-top-botoes {
@@ -62,7 +62,7 @@
 
 /* Folha A4 Padrão (210mm x 297mm) */
 .curriculo-folha-a4 {
-  background: #ffffff;
+  background: var(--p-branco);
   color: #111827;
   padding: 3.5rem 3.5rem 3rem;
   border-radius: 10px;
@@ -101,7 +101,7 @@
 .instituicao-unidade {
   font-size: 0.88rem;
   font-weight: 700;
-  color: #1e293b;
+  color: var(--p-slate-800);
 }
 
 .curriculo-carimbo-oficial {
@@ -114,20 +114,20 @@
   font-size: 0.65rem;
   font-weight: 800;
   letter-spacing: 0.08em;
-  color: #64748b;
+  color: var(--p-slate-500);
   text-transform: uppercase;
 }
 
 .carimbo-ano {
   font-size: 0.82rem;
   font-weight: 800;
-  color: #0f172a;
+  color: var(--p-slate-900);
 }
 
 .curriculo-divisor-topo {
   border: 0;
   height: 2px;
-  background: #e2e8f0;
+  background: var(--p-slate-200);
   margin: 0 0 1.75rem;
 }
 
@@ -143,7 +143,7 @@
   height: 72px;
   font-size: 1.5rem;
   background: var(--vermelho-sesi);
-  color: #ffffff;
+  color: var(--p-branco);
   border-radius: 12px;
 }
 
@@ -154,7 +154,7 @@
 .curriculo-nome {
   font-size: 1.65rem;
   font-weight: 800;
-  color: #0f172a;
+  color: var(--p-slate-900);
   margin: 0 0 0.25rem;
   letter-spacing: -0.02em;
 }
@@ -162,7 +162,7 @@
 .curriculo-subtitulo {
   font-size: 0.88rem;
   font-weight: 600;
-  color: #475569;
+  color: var(--p-slate-600);
   margin: 0 0 0.85rem;
 }
 
@@ -187,12 +187,12 @@
 }
 
 .contato-rotulo {
-  color: #64748b;
+  color: var(--p-slate-500);
   font-weight: 600;
 }
 
 .contato-valor {
-  color: #1e293b;
+  color: var(--p-slate-800);
   font-weight: 700;
 }
 
@@ -206,7 +206,7 @@
 }
 
 .contato-link {
-  color: #02609e;
+  color: var(--p-azul-sesi);
   text-decoration: none;
   font-weight: 600;
 }
@@ -218,11 +218,11 @@
 .curriculo-secao-titulo {
   font-size: 0.95rem;
   font-weight: 800;
-  color: #0f172a;
+  color: var(--p-slate-900);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   padding-bottom: 0.4rem;
-  border-bottom: 1.5px solid #cbd5e1;
+  border-bottom: 1.5px solid var(--p-slate-300);
   margin: 0 0 0.75rem;
 }
 
@@ -243,13 +243,13 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
+  background: var(--p-slate-100);
+  border: 1px solid var(--p-slate-200);
   border-radius: 6px;
   padding: 0.35rem 0.65rem;
   font-size: 0.82rem;
   font-weight: 700;
-  color: #1e293b;
+  color: var(--p-slate-800);
 }
 
 .hab-apoios {
@@ -271,7 +271,7 @@
   flex-direction: column;
   gap: 0.25rem;
   padding-left: 0.75rem;
-  border-left: 2px solid #e2e8f0;
+  border-left: 2px solid var(--p-slate-200);
 }
 
 .curriculo-proj-topo {
@@ -284,7 +284,7 @@
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  color: #0f172a;
+  color: var(--p-slate-900);
 }
 
 .curriculo-proj-titulo {
@@ -295,13 +295,13 @@
 
 .curriculo-proj-url {
   font-size: 0.72rem;
-  color: #02609e;
+  color: var(--p-azul-sesi);
   font-family: monospace;
 }
 
 .curriculo-proj-desc {
   font-size: 0.82rem;
-  color: #475569;
+  color: var(--p-slate-600);
   margin: 0;
   line-height: 1.45;
 }
@@ -309,7 +309,7 @@
 .curriculo-rodape {
   margin-top: 2rem;
   padding-top: 1.25rem;
-  border-top: 2px solid #e2e8f0;
+  border-top: 2px solid var(--p-slate-200);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -328,7 +328,7 @@
 .curriculo-qrcode-img {
   width: 68px;
   height: 68px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--p-slate-300);
   border-radius: 6px;
 }
 
@@ -340,18 +340,18 @@
 .val-titulo {
   font-size: 0.76rem;
   font-weight: 800;
-  color: #0f172a;
+  color: var(--p-slate-900);
 }
 
 .val-desc {
   font-size: 0.7rem;
-  color: #64748b;
+  color: var(--p-slate-500);
 }
 
 .val-url {
   font-size: 0.72rem;
   font-weight: 700;
-  color: #02609e;
+  color: var(--p-azul-sesi);
   font-family: monospace;
 }
 
@@ -378,7 +378,7 @@
    saía quase invisível no PDF. #475569 dá 7,58:1. */
 .selo-emissao-data {
   font-size: 0.68rem;
-  color: #475569;
+  color: var(--p-slate-600);
 }
 
 /* Impressão específica da folha A4 */
@@ -451,7 +451,7 @@
   }
 
   body:has(.curriculo-folha-a4) {
-    background: #fff !important;
+    background: var(--p-branco) !important;
   }
 
   .meu-perfil-fechar {
