@@ -204,3 +204,23 @@
   color: #475569;
   text-shadow: none;
 }
+
+
+/* Badge de turma no claro (veio do antigo claro-cargos.css). A cor vem de
+   --cor-turma, injetada inline pelo CargosBadges.tsx, e o navy de cima
+   continuaria escuro sobre a vitrine clara: vira pastel da tinta da turma.
+   A âncora do mix é literal (#ffffff, #0f172a), não --surface/--text, porque
+   o .cracha-card redefine --text para branco (cracha.css:78) e o badge
+   dentro do crachá viraria tinta pálida sobre pílula pálida. Percentuais
+   calibrados nas seis cores de CORES_SALA (lib/cores.ts): o pior caso,
+   amarelo, dá 5,5:1 parado e 5,1:1 no hover. */
+:root[data-theme="light"] .badge-cargo-turma {
+  background: color-mix(in srgb, var(--cor-turma, #38c7bd) 20%, #ffffff);
+  border-color: color-mix(in srgb, var(--cor-turma, #38c7bd) 50%, #ffffff);
+  color: color-mix(in srgb, var(--cor-turma, #38c7bd) 45%, #0f172a);
+  text-shadow: none;
+}
+
+:root[data-theme="light"] .badge-cargo-turma:hover {
+  background: color-mix(in srgb, var(--cor-turma, #38c7bd) 32%, #ffffff);
+}
