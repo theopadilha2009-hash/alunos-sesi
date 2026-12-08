@@ -196,8 +196,8 @@ export function CrachaModal({ aluno, role, onClose }: Props) {
             <div className="cracha-marca">
               <Roseta tamanho={26} />
               <div>
-                <span className="cracha-logo-texto">ESCOLA SESI</span>
-                <span className="cracha-sub">CRACHÁ ESTUDANTIL · 2026</span>
+                <span className="cracha-logo-texto">Escola SESI</span>
+                <span className="cracha-sub">Crachá estudantil · 2026</span>
               </div>
             </div>
             {/* O "chip dourado" saiu em 04/11 (pedido do Théo): imitava o

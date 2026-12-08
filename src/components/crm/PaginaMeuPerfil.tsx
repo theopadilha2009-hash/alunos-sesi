@@ -1314,7 +1314,7 @@ export function PaginaMeuPerfil({ usuario, alunoAtual, salas, onAtualizarAluno }
           {/* Card 1: Identidade e Ações Rápidas */}
           <div className="painel-card">
             <div className="painel-card-header">
-              <span className="painel-card-label">IDENTIFICAÇÃO</span>
+              <span className="painel-card-label">Identificação</span>
             </div>
 
             <div className="perfil-card-identidade">
@@ -1424,7 +1424,7 @@ export function PaginaMeuPerfil({ usuario, alunoAtual, salas, onAtualizarAluno }
           {/* Card 2: Aparência do perfil público */}
           <div className="painel-card">
             <div className="painel-card-header">
-              <span className="painel-card-label">APARÊNCIA</span>
+              <span className="painel-card-label">Aparência</span>
             </div>
 
             <div className="campo-aparencia">
@@ -1554,7 +1554,7 @@ export function PaginaMeuPerfil({ usuario, alunoAtual, salas, onAtualizarAluno }
           {/* Card 3: Redes Profissionais (Inputs Diretos) */}
           <div className="painel-card">
             <div className="painel-card-header">
-              <span className="painel-card-label">REDES PROFISSIONAIS</span>
+              <span className="painel-card-label">Redes profissionais</span>
             </div>
 
             <div className="campos-redes-grupo">
@@ -1605,7 +1605,7 @@ export function PaginaMeuPerfil({ usuario, alunoAtual, salas, onAtualizarAluno }
           {/* Card 3: Contexto & Estatísticas Institucionais */}
           <div className="painel-card">
             <div className="painel-card-header">
-              <span className="painel-card-label">CONTEXTO INSTITUCIONAL</span>
+              <span className="painel-card-label">Contexto institucional</span>
             </div>
 
             <div className="stats-lista">

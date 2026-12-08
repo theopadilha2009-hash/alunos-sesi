@@ -561,8 +561,8 @@ export function CrmApp({
           >
             <Roseta tamanho={28} />
             <div>
-              <span className="sidebar-titulo">ALUNOS SESI</span>
-              <span className="sidebar-sub">WORKSPACE CRM</span>
+              <span className="sidebar-titulo">Alunos SESI</span>
+              <span className="sidebar-sub">Workspace CRM</span>
             </div>
           </button>
 

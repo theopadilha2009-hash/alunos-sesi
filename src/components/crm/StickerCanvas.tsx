@@ -385,7 +385,7 @@ export function StickerCanvas({
       {/* Topo do Estúdio Canva */}
       <header className="estudio-topo">
         <div className="estudio-titulos">
-          <span className="estudio-badge">ESTÚDIO CRIATIVO ESTILO CANVA</span>
+          <span className="estudio-badge">Estúdio criativo estilo Canva</span>
           <h2>Personalize seu perfil e projetos com figurinhas e GIFs</h2>
           <p>
             Dê vida e personalidade ao seu espaço escolar: adicione GIFs em pixel art, robôs do SESI,
@@ -656,7 +656,7 @@ export function StickerCanvas({
         {/* Painel Direito: Canvas Visual Interativo (Estilo Canva) */}
         <div className="estudio-painel-canvas">
           <div className="canvas-header-info">
-            <span className="canvas-tag">PRÉVIA INTERATIVA EM TEMPO REAL</span>
+            <span className="canvas-tag">Prévia interativa em tempo real</span>
             <span className="canvas-dica">
               Arraste o elemento para movê-lo, ou clique num ponto da tela para fixá-lo ali
             </span>

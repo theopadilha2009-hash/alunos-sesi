@@ -87,7 +87,7 @@ export function CurriculoImpressao({ aluno, onFechar }: Props) {
         {/* Barra de Ações Superior (Não sai na impressão) */}
         <div className="curriculo-top-bar nao-imprimir">
           <div className="curriculo-top-info">
-            <span className="badge-curriculo-formato">FORMATO OFICIAL A4</span>
+            <span className="badge-curriculo-formato">Formato oficial A4</span>
             <span className="curriculo-top-titulo" id="curriculo-titulo">
               Mini-Currículo Acadêmico & Profissional
             </span>
@@ -120,12 +120,12 @@ export function CurriculoImpressao({ aluno, onFechar }: Props) {
             <div className="curriculo-marcas">
               <Roseta tamanho={32} />
               <div className="curriculo-instituicao-textos">
-                <span className="instituicao-nome">SISTEMA FIESC · ESCOLA SESI SENAI</span>
+                <span className="instituicao-nome">Sistema FIESC · Escola SESI SENAI</span>
                 <span className="instituicao-unidade">Unidade Joinville · Santa Catarina</span>
               </div>
             </div>
             <div className="curriculo-carimbo-oficial">
-              <span className="carimbo-label">DOCUMENTO OFICIAL DO ESTUDANTE</span>
+              <span className="carimbo-label">Documento oficial do estudante</span>
               <span className="carimbo-ano">Ano Letivo 2026</span>
             </div>
           </header>
