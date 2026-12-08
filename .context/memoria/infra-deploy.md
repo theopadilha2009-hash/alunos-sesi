@@ -120,3 +120,10 @@ conta ou apagados.
 **Why:** é a terceira vez que o banco some; o Free pausa com 7 dias sem uso e não
 existe backup. **How to apply:** se cair de novo, abra o dashboard da conta SESI
 (org `sesi`) antes de criar outro projeto — pausado se restaura com os dados.
+
+Fechado em 08/12: `.env.local` trocado pelo Claude (só as 4 chaves do Supabase,
+sem ler o resto), senha do `theo1234` redefinida por `NOVA_SENHA=… npm run senha`
+(entregue ao Théo fora do repo) e **login testado em produção com Playwright**:
+senha errada não cria sessão; certa cria `sesi.usuario` + `sesi.adm` e abre o CRM
+com "Painel ADM SUPER"; a aba ADM baixa 2 chunks sob demanda (prova o #169).
+O backup agendado rodou com exit 0 lendo o `.env.local` novo.
