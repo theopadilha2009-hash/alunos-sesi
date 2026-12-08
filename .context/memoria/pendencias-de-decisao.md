@@ -44,10 +44,11 @@ pelo motivo inverso — parecem bug pra quem lê o código depois.
   indexável), em `/u/<slug>` e em **`/validar/<slug>`, que emite o documento
   "MATRÍCULA VALIDADA · ESTUDANTE ATIVO"** para quem nenhum humano confirmou ser
   aluno. A coluna é `aprovado boolean NOT NULL DEFAULT true` (`011:20`) e a
-  policy `alunos_leitura` do anon é `using (true)` (`001_schema.sql:137`):
-  **não há RLS nem `null` para segurar — o `.eq("aprovado", true)` de
-  `listarAlunos` e os `!aluno.aprovado` das três páginas são a barreira
-  inteira.** Se o atrito do cadastro incomodar, o caminho é verificação de
+  policy `alunos_leitura` do anon é `using (aprovado)` desde a **028**
+  (08/12/2026; antes era `using (true)` e o `.eq` era a barreira inteira):
+  a RLS esconde o pendente, e o `.eq("aprovado", true)` de `listarAlunos` e os
+  `!aluno.aprovado` das três páginas ficam como segunda trava — não remova.
+  Quem precisa do pendente (fila do ADM, sessão do dono) lê pelo service_role. Se o atrito do cadastro incomodar, o caminho é verificação de
   domínio de e-mail, não tirar o gate. O ADM criando aluno nasce aprovado pelo
   `DEFAULT true` — isso é de propósito, é a aprovação.
 - **O que a mesma revisão achou e não pode voltar** (30/09, tudo no mesmo PR):
