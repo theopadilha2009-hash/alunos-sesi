@@ -3,18 +3,14 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Avatar } from "@/components/Avatar";
 import { NumeroAnimado } from "@/components/NumeroAnimado";
-import { Roseta } from "@/components/Roseta";
 import {
   IconeCalendario,
   IconeCracha,
-  IconeEditar,
   IconeEscudo,
   IconeEstrela,
-  IconeLink,
   IconePortfolio,
   IconeProjetos,
   IconeSala,
-  IconeSparkles,
   IconeTabela,
   IconeTrofeu,
   IconeUsuario,
@@ -68,10 +64,6 @@ function dataCurta(iso: string): string {
   return formatadorData.format(data).replace(".", "");
 }
 
-function primeiroNome(nome: string): string {
-  return nome.trim().split(/\s+/)[0] || nome;
-}
-
 function somarVotos(votos: Record<string, number> | null | undefined): number {
   return Object.values(votos ?? {}).reduce(
     (soma, n) => soma + (Number.isFinite(n) ? Math.max(0, n) : 0),
@@ -96,15 +88,18 @@ function Stat({
   valor,
   rotulo,
   dica,
+  onClick,
 }: {
   tom: "ciano" | "azul" | "amarelo" | "verde";
   icone: ReactNode;
   valor: number;
   rotulo: string;
   dica: string;
+  onClick: () => void;
 }) {
+  // Número parece clicável, então é: cada um leva ao lugar onde ele muda.
   return (
-    <article className={`vg-stat vg-stat--${tom}`}>
+    <button type="button" className={`vg-stat vg-stat--${tom}`} onClick={onClick}>
       <div className="vg-stat-topo">
         <span className="vg-stat-icone" aria-hidden="true">
           {icone}
@@ -115,7 +110,7 @@ function Stat({
         <NumeroAnimado valor={valor} />
       </strong>
       <span className="vg-stat-dica">{dica}</span>
-    </article>
+    </button>
   );
 }
 
@@ -196,7 +191,7 @@ export function VisaoGeral({
     <div className="visao-geral">
       <section className="vg-hero">
         <div className="vg-hero-texto">
-          <h1 className="vg-titulo">Olá, {primeiroNome(nome)}.</h1>
+          <h1 className="vg-titulo">Olá, {nome.trim()}.</h1>
           <p className="vg-sub">
             {aluno
               ? "Sua turma, suas conquistas e o que a escola tem para os próximos dias."
@@ -255,13 +250,6 @@ export function VisaoGeral({
               </>
             )}
           </div>
-          <div className="vg-hero-marca" aria-hidden="true">
-            <Roseta tamanho={42} />
-            <div>
-              <strong>SESI SENAI</strong>
-              <span>Joinville, SC</span>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -273,20 +261,15 @@ export function VisaoGeral({
               icone={<IconeProjetos tamanho={17} />}
               valor={aluno.projetos?.length ?? 0}
               rotulo="Projetos"
+              onClick={onAbrirPerfil}
               dica="no seu portfólio"
-            />
-            <Stat
-              tom="azul"
-              icone={<IconeSparkles tamanho={17} />}
-              valor={conquistadas.length}
-              rotulo="Insígnias"
-              dica={`de ${insignias.length} conquistas`}
             />
             <Stat
               tom="amarelo"
               icone={<IconeEstrela tamanho={17} />}
               valor={aluno.estrelas}
               rotulo="Estrelas"
+              onClick={() => onIrPara("portfolio")}
               dica="recebidas da turma"
             />
             <Stat
@@ -294,6 +277,7 @@ export function VisaoGeral({
               icone={<IconeUsuario tamanho={17} />}
               valor={somarVotos(aluno.habilidades_votos)}
               rotulo="Endossos"
+              onClick={onAbrirPerfil}
               dica="em competências"
             />
           </>
@@ -304,6 +288,7 @@ export function VisaoGeral({
               icone={<IconeUsuario tamanho={17} />}
               valor={aprovados.length}
               rotulo="Alunos"
+              onClick={() => onIrPara("portfolio")}
               dica="com perfil aprovado"
             />
             <Stat
@@ -311,6 +296,7 @@ export function VisaoGeral({
               icone={<IconeSala tamanho={17} />}
               valor={salas.length}
               rotulo="Turmas"
+              onClick={() => onIrPara("portfolio")}
               dica="cadastradas na escola"
             />
             <Stat
@@ -318,6 +304,7 @@ export function VisaoGeral({
               icone={<IconeProjetos tamanho={17} />}
               valor={totalProjetos}
               rotulo="Projetos"
+              onClick={() => onIrPara("projetos")}
               dica="publicados pela turma"
             />
             <Stat
@@ -325,6 +312,7 @@ export function VisaoGeral({
               icone={<IconeTrofeu tamanho={17} />}
               valor={desafiosAtivos.length}
               rotulo="Desafios"
+              onClick={() => onIrPara("desafios")}
               dica="abertos no mural"
             />
           </>
@@ -604,65 +592,6 @@ export function VisaoGeral({
             </section>
           ) : null}
 
-          <section className="vg-painel">
-            <div className="vg-painel-topo">
-              <h2>Atalhos</h2>
-            </div>
-
-            <div className="vg-atalhos-grade">
-              {aluno ? (
-                <>
-                  <button type="button" className="vg-atalho" onClick={onAbrirCracha}>
-                    <IconeCracha tamanho={17} />
-                    <span>Meu crachá</span>
-                  </button>
-                  <button type="button" className="vg-atalho" onClick={onAbrirPerfil}>
-                    <IconeEditar tamanho={17} />
-                    <span>Meu perfil</span>
-                  </button>
-                  <a className="vg-atalho" href={`/u/${aluno.slug}`}>
-                    <IconeLink tamanho={17} />
-                    <span>Cartão NFC</span>
-                  </a>
-                  <a className="vg-atalho" href={`/alunos/${aluno.slug}`}>
-                    <IconePortfolio tamanho={17} />
-                    <span>Perfil público</span>
-                  </a>
-                </>
-              ) : (
-                <>
-                  <button
-                    type="button"
-                    className="vg-atalho"
-                    onClick={() => onIrPara("adm")}
-                  >
-                    <IconeEscudo tamanho={17} />
-                    <span>Painel ADM</span>
-                  </button>
-                  <button
-                    type="button"
-                    className="vg-atalho"
-                    onClick={() => onIrPara("portfolio")}
-                  >
-                    <IconeTabela tamanho={17} />
-                    <span>Tabela de alunos</span>
-                  </button>
-                  <button
-                    type="button"
-                    className="vg-atalho"
-                    onClick={() => onIrPara("desafios")}
-                  >
-                    <IconeTrofeu tamanho={17} />
-                    <span>Mural de desafios</span>
-                  </button>
-                  <a className="vg-atalho" href="/alunos">
-                    <IconePortfolio tamanho={17} />
-                    <span>Vitrine pública</span>
-                  </a>
-                </>
-              )}
-            </div>
-          </section>
 
           {!aluno ? (
             <section className="vg-painel">

@@ -6,6 +6,7 @@ import { logoutAction } from "@/app/acoes-crm";
 import { AlternadorTema } from "@/components/AlternadorTema";
 import { Selecao } from "@/components/Selecao";
 import { BotaoSom } from "@/components/BotaoSom";
+import { capaDoProjeto } from "@/lib/capas";
 import { Avatar } from "@/components/Avatar";
 import { CommandBar } from "@/components/CommandBar";
 import { CrachaModal } from "@/components/CrachaModal";
@@ -882,45 +883,40 @@ export function CrmApp({
               <p className="conta" aria-live="polite">
                 {visiveis.length} de {naTela.length} estudantes
               </p>
-            </div>
+              <div className="filtros-enxutos">
+                <Selecao
+                  ariaLabel="Filtrar por sala"
+                  compacta
+                  value={salaSelecionada}
+                  onChange={setSalaSelecionada}
+                  opcoes={[
+                    { valor: TODAS, rotulo: `Todas as salas (${naTela.length})` },
+                    { valor: ESTRELADOS, rotulo: `Meus estrelados (${meus.length})` },
+                    ...salas.map((s) => ({ valor: s.id, rotulo: s.nome })),
+                  ]}
+                />
 
-            {/* Filtros enxutos (pedido de 04/11: "muitos filtros
-                pré-estabelecidos, deixa menos"). Eram 13 chips de sala + 10
-                de competência abertos na tela; viraram dois seletores que
-                abrem só quando você quer. A busca continua grande em cima. */}
-            <div className="filtros-enxutos">
-              <Selecao
-                ariaLabel="Filtrar por sala"
-                compacta
-                value={salaSelecionada}
-                onChange={setSalaSelecionada}
-                opcoes={[
-                  { valor: TODAS, rotulo: `Todas as salas (${naTela.length})` },
-                  { valor: ESTRELADOS, rotulo: `Meus estrelados (${meus.length})` },
-                  ...salas.map((s) => ({ valor: s.id, rotulo: s.nome })),
-                ]}
-              />
+                <Selecao
+                  ariaLabel="Filtrar por competência"
+                  compacta
+                  value={habilidadeFiltro}
+                  onChange={setHabilidadeFiltro}
+                  opcoes={todasHabilidadesUnicas.map((h) => ({ valor: h, rotulo: h }))}
+                />
 
-              <Selecao
-                ariaLabel="Filtrar por competência"
-                compacta
-                value={habilidadeFiltro}
-                onChange={setHabilidadeFiltro}
-                opcoes={todasHabilidadesUnicas.map((h) => ({ valor: h, rotulo: h }))}
-              />
-
-              {(salaSelecionada !== TODAS || habilidadeFiltro !== "Todas") ? (
-                <button
-                  type="button"
-                  className="botao botao-fraco"
-                  onClick={() => {
-                    setSalaSelecionada(TODAS);
-                    setHabilidadeFiltro("Todas");
-                  }}
-                >
-                  Limpar filtros
-                </button>
-              ) : null}
+                {(salaSelecionada !== TODAS || habilidadeFiltro !== "Todas") ? (
+                  <button
+                    type="button"
+                    className="botao botao-fraco"
+                    onClick={() => {
+                      setSalaSelecionada(TODAS);
+                      setHabilidadeFiltro("Todas");
+                    }}
+                  >
+                    Limpar filtros
+                  </button>
+                ) : null}
+              </div>
             </div>
 
             {/* Top 3 Projetos da Turma no Topo do Portfólio */}
@@ -1181,50 +1177,47 @@ export function CrmApp({
               <p className="conta" aria-live="polite">
                 {projetosFiltrados.length} de {todasCriacoes.length}
               </p>
-            </div>
-
-            {/* Mesma redução das Turmas (pedido de 04/11): 13 chips de sala +
-                10 de competência viraram dois seletores. */}
-            <div className="filtros-enxutos">
-              <Selecao
-                ariaLabel="Filtrar projetos por sala"
-                compacta
-                value={salaProjetos}
-                onChange={setSalaProjetos}
-                opcoes={[
-                  { valor: TODAS, rotulo: `Todas as salas (${todasCriacoes.length})` },
-                  ...salasComProjetos.map((s) => ({
-                    valor: s.id,
-                    rotulo: `${s.nome} (${contagemProjetosPorSala.get(s.id) ?? 0})`,
-                  })),
-                ]}
-              />
-
-              {competenciasProjetos.length > 0 ? (
+              <div className="filtros-enxutos">
                 <Selecao
-                  ariaLabel="Filtrar projetos por competência"
+                  ariaLabel="Filtrar projetos por sala"
                   compacta
-                  value={habilidadeProjetos}
-                  onChange={setHabilidadeProjetos}
+                  value={salaProjetos}
+                  onChange={setSalaProjetos}
                   opcoes={[
-                    { valor: "Todas", rotulo: "Todas as competências" },
-                    ...competenciasProjetos.map((h) => ({ valor: h, rotulo: h })),
+                    { valor: TODAS, rotulo: `Todas as salas (${todasCriacoes.length})` },
+                    ...salasComProjetos.map((s) => ({
+                      valor: s.id,
+                      rotulo: `${s.nome} (${contagemProjetosPorSala.get(s.id) ?? 0})`,
+                    })),
                   ]}
                 />
-              ) : null}
 
-              {(salaProjetos !== TODAS || habilidadeProjetos !== "Todas") ? (
-                <button
-                  type="button"
-                  className="botao botao-fraco"
-                  onClick={() => {
-                    setSalaProjetos(TODAS);
-                    setHabilidadeProjetos("Todas");
-                  }}
-                >
-                  Limpar filtros
-                </button>
-              ) : null}
+                {competenciasProjetos.length > 0 ? (
+                  <Selecao
+                    ariaLabel="Filtrar projetos por competência"
+                    compacta
+                    value={habilidadeProjetos}
+                    onChange={setHabilidadeProjetos}
+                    opcoes={[
+                      { valor: "Todas", rotulo: "Todas as competências" },
+                      ...competenciasProjetos.map((h) => ({ valor: h, rotulo: h })),
+                    ]}
+                  />
+                ) : null}
+
+                {(salaProjetos !== TODAS || habilidadeProjetos !== "Todas") ? (
+                  <button
+                    type="button"
+                    className="botao botao-fraco"
+                    onClick={() => {
+                      setSalaProjetos(TODAS);
+                      setHabilidadeProjetos("Todas");
+                    }}
+                  >
+                    Limpar filtros
+                  </button>
+                ) : null}
+              </div>
             </div>
 
             {projetosFiltrados.length === 0 ? (
@@ -1241,25 +1234,45 @@ export function CrmApp({
             ) : (
             <div className="grade-projetos-mural">
               {projetosFiltrados.map((p) => (
+                // O card inteiro abre o perfil do autor; a criação abre pelo
+                // botão no canto da capa. "Perfil do Autor" no rodapé fazia o
+                // mesmo que o card e saiu (pedido do Théo, 10/12).
                 <div
                   key={`${p.alunoSlug}:${p.id}`}
                   className="card-criacao-mural"
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`${p.titulo}, de ${p.alunoNome}. Abrir perfil do autor`}
                   onClick={() => setAlunoBreveSelecionado(p.alunoObjeto)}
+                  onKeyDown={(e) => {
+                    if (e.target !== e.currentTarget) return;
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setAlunoBreveSelecionado(p.alunoObjeto);
+                    }
+                  }}
                 >
-                  {p.imagem ? (
+                  <div className="criacao-mural-midia">
                     <img
-                      src={p.imagem}
-                      alt={p.titulo}
+                      src={capaDoProjeto(p)}
+                      alt=""
                       className="criacao-mural-capa"
                       loading="lazy"
                       decoding="async"
                     />
-                  ) : (
-                    <div className="criacao-mural-capa-placeholder">
-                      <IconeProjetos tamanho={24} />
-                      <span>Projeto SESI</span>
-                    </div>
-                  )}
+                    {p.link ? (
+                      <a
+                        href={p.link}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="criacao-abrir"
+                        onClick={(e) => e.stopPropagation()}
+                        onKeyDown={(e) => e.stopPropagation()}
+                      >
+                        Abrir criação ↗
+                      </a>
+                    ) : null}
+                  </div>
 
                   <div className="criacao-mural-corpo">
                     <div className="criacao-autor">
@@ -1272,33 +1285,6 @@ export function CrmApp({
 
                     <h3 className="criacao-titulo">{p.titulo}</h3>
                     <p className="criacao-desc">{p.descricao}</p>
-
-                    <div className="criacao-rodape">
-                      {p.link ? (
-                        <a
-                          href={p.link}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="link-ext"
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          Acessar Criação ↗
-                        </a>
-                      ) : (
-                        <span className="criacao-sem-link">Sem link externo</span>
-                      )}
-
-                      <button
-                        type="button"
-                        className="btn-ver-autor"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setAlunoBreveSelecionado(p.alunoObjeto);
-                        }}
-                      >
-                        Perfil do Autor →
-                      </button>
-                    </div>
                   </div>
                 </div>
               ))}

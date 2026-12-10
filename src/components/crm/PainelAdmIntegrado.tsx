@@ -1339,11 +1339,6 @@ function SeletorSala({
     >
       <input type="hidden" name="alunoId" value={aluno.id} />
       <div className="adm-select-sala-wrap">
-        <span
-          className="adm-sala-dot-indicador"
-          style={{ background: aluno.corSala || "var(--dim)" }}
-          aria-hidden="true"
-        />
         <Selecao
           name="salaId"
           ariaLabel={`Trocar a turma de ${aluno.nome}`}

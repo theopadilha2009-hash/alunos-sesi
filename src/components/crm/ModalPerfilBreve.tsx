@@ -1,5 +1,6 @@
 "use client";
 
+import { capaDoProjeto } from "@/lib/capas";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { apoiarHabilidadeAction } from "@/app/acoes-crm";
@@ -376,20 +377,24 @@ export function ModalPerfilBreve({ aluno, onFechar, onAbrirCracha }: Props) {
                   {aluno.projetos.map((p) => {
                     const stickersProj = stickersDoProjeto(p.id);
 
+                    // Com link, o card inteiro é a criação: o "Acessar Criação"
+                    // sublinhado no rodapé saiu (pedido do Théo, 10/12).
+                    const Cartao = p.link ? "a" : "div";
                     return (
-                      <div key={p.id} className="card-projeto-vitrine">
+                      <Cartao
+                        key={p.id}
+                        className={`card-projeto-vitrine${p.link ? " card-projeto-link" : ""}`}
+                        {...(p.link
+                          ? { href: p.link, target: "_blank", rel: "noreferrer" }
+                          : {})}
+                      >
                         {/* Stickers / GIFs presos à FOTO do projeto: a âncora é a
                             mídia, não o card inteiro. Preso ao card, o `x`/`y`
                             livre deixava o gif cair sobre a descrição — o "gif
                             em cima do texto". Sem foto e sem sticker, a faixa
                             nem existe (nada muda no card comum). */}
-                        {p.imagem || stickersProj.length > 0 ? (
-                          <div className="projeto-midia">
-                            {p.imagem ? (
-                              <img src={p.imagem} alt={p.titulo} className="foto-projeto" loading="lazy" />
-                            ) : (
-                              <div className="projeto-midia-vazia" aria-hidden="true" />
-                            )}
+                        <div className="projeto-midia">
+                            <img src={capaDoProjeto(p)} alt="" className="foto-projeto" loading="lazy" />
                             {stickersProj.map((st) => (
                               <div
                                 key={st.id}
@@ -412,18 +417,15 @@ export function ModalPerfilBreve({ aluno, onFechar, onAbrirCracha }: Props) {
                                 />
                               </div>
                             ))}
-                          </div>
-                        ) : null}
+                          {p.link ? (
+                            <span className="projeto-abrir" aria-hidden="true">↗</span>
+                          ) : null}
+                        </div>
                         <div className="conteudo-projeto">
                           <h4>{p.titulo}</h4>
                           <p>{p.descricao}</p>
-                          {p.link ? (
-                            <a href={p.link} target="_blank" rel="noreferrer" className="link-ext">
-                              Acessar Criação ↗
-                            </a>
-                          ) : null}
                         </div>
-                      </div>
+                      </Cartao>
                     );
                   })}
                 </div>

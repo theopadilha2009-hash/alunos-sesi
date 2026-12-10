@@ -100,7 +100,7 @@
 
 .vg-hero-acoes {
   display: grid;
-  gap: 0.85rem;
+  align-self: center;
   justify-items: end;
 }
 
@@ -111,36 +111,11 @@
   gap: 0.6rem;
 }
 
-.vg-hero-marca {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  padding-inline-start: 0.9rem;
-  border-inline-start: 1px solid var(--line);
-  color: var(--dim);
-}
-
-.vg-hero-marca div {
-  display: grid;
-  gap: 0.1rem;
-}
-
-.vg-hero-marca strong {
-  color: var(--text);
-  font-size: var(--fs-200);
-  font-weight: 800;
-  letter-spacing: 0.06em;
-}
-
-.vg-hero-marca span {
-  font-size: var(--fs-100);
-}
-
 /* ── NÚMEROS ─────────────────────────────────────────────────────────────── */
 
 .vg-stats {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
   gap: 0.85rem;
 }
 
@@ -153,6 +128,31 @@
   border: 1px solid var(--line);
   border-radius: var(--raio);
   background: var(--surface);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition:
+    border-color 0.2s var(--ease),
+    transform 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+
+.vg-stat:hover {
+  border-color: color-mix(in srgb, var(--vg-tom) 45%, var(--line));
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -16px color-mix(in srgb, var(--vg-tom) 70%, transparent);
+}
+
+.vg-stat:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vg-stat:hover {
+    transform: none;
+  }
 }
 
 .vg-stat--ciano {
@@ -269,8 +269,7 @@
   text-decoration: underline;
 }
 
-.vg-link:focus-visible,
-.vg-atalho:focus-visible {
+.vg-link:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
@@ -615,48 +614,6 @@
   height: 0.4rem;
 }
 
-/* ── ATALHOS ─────────────────────────────────────────────────────────────── */
-
-.vg-atalhos-grade {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.55rem;
-}
-
-.vg-atalho {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  min-width: 0;
-  padding: 0.7rem 0.8rem;
-  border: 1px solid transparent;
-  border-radius: 12px;
-  background: var(--surface-2);
-  color: var(--text);
-  font-family: inherit;
-  font-size: var(--fs-200);
-  font-weight: 700;
-  text-align: start;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.vg-atalho svg {
-  flex: none;
-  color: var(--accent);
-}
-
-.vg-atalho span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.vg-atalho:hover {
-  border-color: var(--line);
-  background: color-mix(in oklab, var(--accent) 6%, var(--surface-2));
-}
-
 /* ── TURMAS (visão do ADM) ───────────────────────────────────────────────── */
 
 .vg-turma-linha {
@@ -741,23 +698,12 @@
   .vg-hero-botoes {
     justify-content: flex-start;
   }
-
-  .vg-hero-marca {
-    display: none;
-  }
-}
-
-@media (max-width: 720px) {
-  .vg-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 520px) {
   .vg-stats,
   .vg-metricas,
-  .vg-metricas--quatro,
-  .vg-atalhos-grade {
+  .vg-metricas--quatro {
     grid-template-columns: minmax(0, 1fr);
   }
 

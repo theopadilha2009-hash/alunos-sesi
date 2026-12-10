@@ -223,17 +223,6 @@ export function TabelaAlunos({
                       <IconeCracha tamanho={13} />
                       <span>Crachá</span>
                     </button>
-                    {onSelecionarAluno ? (
-                      <button
-                        type="button"
-                        className="mini botao-ver-perfil-acao"
-                        onClick={() => onSelecionarAluno(aluno)}
-                        title={`Ver prévia do perfil de ${aluno.nome}`}
-                        aria-label={`Ver prévia do perfil de ${aluno.nome}`}
-                      >
-                        <span className="botao-perfil-texto">Perfil</span> →
-                      </button>
-                    ) : null}
                   </div>
                 </td>
               </tr>

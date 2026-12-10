@@ -228,11 +228,12 @@ export function Selecao({
       {aberto ? (
         <div
           className={`selecao-painel ${media.subir ? "acima" : ""}`}
-          style={
-            media.subir
-              ? { bottom: media.y, width: Math.max(media.w, 180) }
-              : { top: media.y, width: Math.max(media.w, 180) }
-          }
+          // Nunca mais estreito que o gatilho, mas cresce até caber a opção
+          // mais longa numa linha só ("Todas as salas (41)" quebrava em duas).
+          style={{
+            ...(media.subir ? { bottom: media.y } : { top: media.y }),
+            minWidth: Math.max(media.w, 180),
+          }}
         >
           {usarBusca ? (
             <input
@@ -273,7 +274,7 @@ export function Selecao({
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => escolher(o.valor)}
                 >
-                  <span>{o.rotulo}</span>
+                  <span className="selecao-item-rotulo">{o.rotulo}</span>
                   {o.valor === selecionado ? <span className="selecao-check" aria-hidden="true">✓</span> : null}
                 </li>
               ))
