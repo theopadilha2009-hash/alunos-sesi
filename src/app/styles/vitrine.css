@@ -997,6 +997,12 @@ body::before {
   z-index: 0;
 }
 
+/* No CRM o header é fixo e opaco: o brilho ficava cortado embaixo dele como
+   uma faixa verde-azulada solta (print do Théo, 10/12). Ele é da vitrine. */
+body:has(.crm-layout)::before {
+  display: none;
+}
+
 /* ── Métricas com Barra Visual ─────────────────────────────────────────── */
 
 .card-metrica {

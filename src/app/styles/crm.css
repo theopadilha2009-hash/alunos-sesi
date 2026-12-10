@@ -675,8 +675,8 @@ body:has(.login-tela-container) {
   align-items: flex-end;
   justify-content: space-between;
   gap: 1.25rem;
-  margin-bottom: 2.5rem;
-  padding-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1.1rem;
   border-bottom: 1px solid var(--line-soft);
 }
 
@@ -926,7 +926,7 @@ body:has(.login-tela-container) {
 .criacao-mural-capa {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 2 / 1;
   object-fit: cover;
   background: var(--surface-2);
 }
@@ -1961,7 +1961,15 @@ body:has(.login-tela-container) {
 .portfolio-salas-container {
   display: flex;
   flex-direction: column;
-  gap: 3.5rem;
+  gap: 1.5rem;
+}
+
+/* Dentro do card da sala a tabela não desenha caixa própria: a borda e os
+   3rem de margem do `.tabela-container` sobravam como um vão no fundo. */
+.secao-sala-bloco .tabela-container {
+  margin-bottom: 0;
+  border: 0;
+  border-radius: 0;
 }
 
 .portfolio-barra-visualizacao {
@@ -2198,25 +2206,6 @@ body:has(.login-tela-container) {
   align-items: center;
   gap: 0.35rem;
   justify-content: center;
-}
-
-/* Na largura do desktop o botão de perfil perde o rótulo e fica só a seta —
-   é o que fecha os últimos px do corte. O `aria-label` e o `title` mantêm o
-   significado para leitor de tela e para o mouse. Em telas estreitas, onde a
-   tabela rola de lado de qualquer forma, o rótulo volta. */
-@media (min-width: 1100px) {
-  .tabela-alunos .botao-perfil-texto {
-    display: none;
-  }
-}
-
-.botao-ver-perfil-acao {
-  color: var(--accent);
-  border-color: color-mix(in srgb, var(--accent) 30%, var(--line));
-}
-
-.botao-ver-perfil-acao:hover {
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
 }
 
 /* Otimização de Performance nos Elementos Repetidos.
@@ -3510,15 +3499,6 @@ body:has(.login-tela-container) {
   box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 18%, transparent);
 }
 
-.adm-sala-dot-indicador {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  flex-shrink: 0;
-  margin-right: 0.35rem;
-  box-shadow: 0 0 6px currentColor;
-}
-
 .adm-select-sala {
   background: transparent;
   border: none;
@@ -4615,21 +4595,6 @@ body:has(.login-tela-container) {
 }
 
 /* ── SELETOR DE TURMA DO PAINEL ADM ─────────────────────────────────── */
-
-/* src: crm.css:3563-3568 — vidro branco 0.05/0.14 sobre fundo claro é
-   invisível; vira papel do tema. */
-:root[data-theme="light"] .adm-select-sala-wrap {
-  background: var(--surface-2);
-  border-color: var(--line);
-}
-
-/* src: crm.css:3574-3578 — hover/foco: idem, e o glow turquesa literal vira
-   var(--glow) (azul, 0.12). */
-:root[data-theme="light"] .adm-select-sala-wrap:hover,
-:root[data-theme="light"] .adm-select-sala-wrap:focus-within {
-  background: var(--surface-3);
-  box-shadow: 0 0 10px var(--glow);
-}
 
 /* src: crm.css:3603-3605 — popup nativo do select: #0f172a sobre #f1f5f9 é
    ilha escura desenhada para o dark; o dropdown do OS no claro precisa de

@@ -182,6 +182,17 @@
   min-width: 12rem;
 }
 
+/* Busca, filtros e contador numa faixa só (pedido do Théo, 10/12: "pesquisa
+   com um negócio separado"). Os filtros vêm logo depois da busca. */
+.controles .filtros-enxutos {
+  order: 1;
+  margin-bottom: 0;
+}
+
+.controles .conta {
+  order: 2;
+}
+
 @media (max-width: 560px) {
   .filtros-enxutos {
     flex-direction: column;

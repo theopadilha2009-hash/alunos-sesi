@@ -103,6 +103,8 @@
 .selecao-painel {
   position: fixed;
   z-index: 60;
+  width: max-content;
+  max-width: min(22rem, calc(100vw - 1.5rem));
   max-height: 20rem;
   overflow-y: auto;
   background: var(--surface);
@@ -167,11 +169,23 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  padding: 0.5rem 0.65rem;
+  padding: 0.55rem 0.7rem;
   border-radius: 8px;
   font-size: var(--fs-300);
   color: var(--text);
   cursor: pointer;
+}
+
+.selecao-item-rotulo {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Filtro compacto: a lista usa a mesma fonte do gatilho. */
+.selecao.compacta .selecao-item {
+  font-size: var(--fs-200);
 }
 
 .selecao-item.ativo {
