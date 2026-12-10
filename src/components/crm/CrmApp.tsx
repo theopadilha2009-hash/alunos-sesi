@@ -6,6 +6,7 @@ import { logoutAction } from "@/app/acoes-crm";
 import { AlternadorTema } from "@/components/AlternadorTema";
 import { Selecao } from "@/components/Selecao";
 import { BotaoSom } from "@/components/BotaoSom";
+import { capaDoProjeto } from "@/lib/capas";
 import { Avatar } from "@/components/Avatar";
 import { CommandBar } from "@/components/CommandBar";
 import { CrachaModal } from "@/components/CrachaModal";
@@ -1241,25 +1242,45 @@ export function CrmApp({
             ) : (
             <div className="grade-projetos-mural">
               {projetosFiltrados.map((p) => (
+                // O card inteiro abre o perfil do autor; a criação abre pelo
+                // botão no canto da capa. "Perfil do Autor" no rodapé fazia o
+                // mesmo que o card e saiu (pedido do Théo, 10/12).
                 <div
                   key={`${p.alunoSlug}:${p.id}`}
                   className="card-criacao-mural"
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`${p.titulo}, de ${p.alunoNome}. Abrir perfil do autor`}
                   onClick={() => setAlunoBreveSelecionado(p.alunoObjeto)}
+                  onKeyDown={(e) => {
+                    if (e.target !== e.currentTarget) return;
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setAlunoBreveSelecionado(p.alunoObjeto);
+                    }
+                  }}
                 >
-                  {p.imagem ? (
+                  <div className="criacao-mural-midia">
                     <img
-                      src={p.imagem}
-                      alt={p.titulo}
+                      src={capaDoProjeto(p)}
+                      alt=""
                       className="criacao-mural-capa"
                       loading="lazy"
                       decoding="async"
                     />
-                  ) : (
-                    <div className="criacao-mural-capa-placeholder">
-                      <IconeProjetos tamanho={24} />
-                      <span>Projeto SESI</span>
-                    </div>
-                  )}
+                    {p.link ? (
+                      <a
+                        href={p.link}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="criacao-abrir"
+                        onClick={(e) => e.stopPropagation()}
+                        onKeyDown={(e) => e.stopPropagation()}
+                      >
+                        Abrir criação ↗
+                      </a>
+                    ) : null}
+                  </div>
 
                   <div className="criacao-mural-corpo">
                     <div className="criacao-autor">
@@ -1272,33 +1293,6 @@ export function CrmApp({
 
                     <h3 className="criacao-titulo">{p.titulo}</h3>
                     <p className="criacao-desc">{p.descricao}</p>
-
-                    <div className="criacao-rodape">
-                      {p.link ? (
-                        <a
-                          href={p.link}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="link-ext"
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          Acessar Criação ↗
-                        </a>
-                      ) : (
-                        <span className="criacao-sem-link">Sem link externo</span>
-                      )}
-
-                      <button
-                        type="button"
-                        className="btn-ver-autor"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setAlunoBreveSelecionado(p.alunoObjeto);
-                        }}
-                      >
-                        Perfil do Autor →
-                      </button>
-                    </div>
                   </div>
                 </div>
               ))}

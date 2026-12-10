@@ -919,20 +919,63 @@ body:has(.login-tela-container) {
   box-shadow: 0 20px 40px -15px rgb(0 0 0 / 0.85);
 }
 
-.criacao-mural-capa {
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
+.criacao-mural-midia {
+  position: relative;
 }
 
-.criacao-mural-capa-placeholder {
+.criacao-mural-capa {
+  display: block;
   width: 100%;
-  height: 140px;
-  display: grid;
-  place-items: center;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
   background: var(--surface-2);
-  color: var(--faint);
-  font-weight: 700;
+}
+
+/* A criação abre aqui, no canto da capa: o card inteiro já é o perfil do
+   autor, então o rodapé com dois botões sumiu. Vidro só neste chip. */
+.criacao-abrir {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 6px 16px -8px rgb(15 23 42 / 0.45);
+  color: var(--p-slate-900, #0f172a);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-decoration: none;
+  opacity: 0.92;
+  transition:
+    background 0.18s var(--ease),
+    color 0.18s var(--ease),
+    opacity 0.18s var(--ease),
+    transform 0.18s var(--ease);
+}
+
+.criacao-abrir:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+.criacao-abrir:focus-visible,
+.card-criacao-mural:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .criacao-abrir {
+    background: var(--p-branco, #fff);
+    backdrop-filter: none;
+  }
 }
 
 .criacao-mural-corpo {
@@ -966,84 +1009,8 @@ body:has(.login-tela-container) {
 .card-criacao-mural p {
   font-size: 0.85rem;
   color: var(--dim);
-  margin: 0 0 1rem;
+  margin: 0;
   line-height: 1.5;
-}
-
-.link-criacao {
-  display: inline-block;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--accent);
-  text-decoration: none;
-}
-
-.link-criacao:hover {
-  text-decoration: underline;
-}
-
-.criacao-rodape {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-top: 1rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--line-soft);
-  flex-wrap: wrap;
-}
-
-.criacao-rodape .link-ext {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--accent);
-  padding: 0.45rem 0.85rem;
-  border-radius: 9px;
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
-  text-decoration: none;
-  transition: all 0.16s ease;
-}
-
-.criacao-rodape .link-ext:hover {
-  background: color-mix(in srgb, var(--accent) 24%, transparent);
-  border-color: var(--accent);
-  color: var(--p-branco);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 25%, transparent);
-}
-
-.criacao-sem-link {
-  font-size: 0.75rem;
-  color: var(--dim);
-  font-style: italic;
-  padding: 0.35rem 0;
-}
-
-.btn-ver-autor {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--p-slate-100);
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  padding: 0.45rem 0.95rem;
-  border-radius: 9px;
-  cursor: pointer;
-  transition: all 0.16s ease;
-}
-
-.btn-ver-autor:hover {
-  background: rgba(255, 255, 255, 0.18);
-  border-color: rgba(255, 255, 255, 0.45);
-  color: var(--p-branco);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
 
 /* ── MODAL DE EDITAR PERFIL (Drawer) ───────────────────────────────────── */
@@ -1516,6 +1483,40 @@ body:has(.login-tela-container) {
 
 .projeto-midia-vazia {
   height: 110px;
+}
+
+/* Card que é o próprio link da criação (modal de perfil breve). */
+.card-projeto-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.card-projeto-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.projeto-abrir {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.85);
+  color: var(--p-slate-900);
+  font-size: 0.8rem;
+  font-weight: 800;
+  transition: background 0.18s var(--ease), color 0.18s var(--ease);
+}
+
+.card-projeto-link:hover .projeto-abrir {
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .foto-projeto {
@@ -4397,28 +4398,6 @@ body:has(.login-tela-container) {
 }
 
 /* ── BOTOES GHOST E HOVERS COM TINTA ESCURA-PARA-ILHA ─────────────────── */
-
-/* src: crm.css:964-972 — .btn-ver-autor (vidro branco do dark sobre card branco:
-   fundo invisível e texto #f1f5f9 ilegível — vira ghost padrão do claro) */
-:root[data-theme="light"] .btn-ver-autor {
-  color: var(--dim);
-  background: var(--surface-2);
-  border-color: var(--line);
-}
-
-/* src: crm.css:979-984 — .btn-ver-autor:hover */
-:root[data-theme="light"] .btn-ver-autor:hover {
-  background: var(--surface-3);
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-/* src: crm.css:949-952 — .criacao-rodape .link-ext:hover (branco sobre accent
-   24% = ilegível no claro; vira a pílula cheia, padrão do fonte no :1318) */
-:root[data-theme="light"] .criacao-rodape .link-ext:hover {
-  background: var(--accent);
-  color: var(--on-accent);
-}
 
 /* src: crm.css:3973-3975 — .btn-ajuste-automatico:hover (preto sobre accent) */
 :root[data-theme="light"] .btn-ajuste-automatico:hover {
