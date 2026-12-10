@@ -31,3 +31,8 @@ Como funciona:
 Verificado com Chrome headless contra o dev server: clique → página em dark,
 `sesi.tema.v2` gravado, zero erros de console. O "gosto" da tinta em si o
 Théo valida rodando (não é capturável em screenshot estático).
+
+**10/12/2026:** a ilha escura do login saiu (pedido do Théo: "deixa só a tela clara e
+poder mudar aqui também"). A landing sem sessão segue o `data-theme` e ganhou o
+`AlternadorTema` no canto; "Ver a turma" saiu da landing e "Ativar" deixou de ser aba
+(virou o link "Recebi um código do professor" sob o botão de entrar).

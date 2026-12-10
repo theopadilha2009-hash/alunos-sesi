@@ -1,73 +1,13 @@
 /* ==========================================================================
-   ilhas-2026.css — ilhas de tema: o app abre no CLARO, o login fica ESCURO.
+   ilhas-2026.css — trechos que ficam com cor fixa, seja qual for o tema.
 
-   O padrão do tema virou claro (`layout.tsx`: `data-theme="light"`). A tela de
-   login é a exceção pedida pelo Théo ("tirando a tela inicial"): ela veste o
-   conceito B escuro do showcase (`crm.css:4`) e continua assim.
+   Até 10/12/2026 a tela de login era uma ilha ESCURA dentro do app claro
+   (tokens do escuro repintados em `.login-tela-container`/`.login-landing`).
+   O Théo pediu o contrário: login claro, com o alternador de tema na própria
+   tela. A ilha saiu; o login agora segue o `data-theme` como o resto do app.
 
-   O `data-theme` vive no `<html>`, então não dá para excluir uma subárvore por
-   seletor. A saída é a mesma ILHA que a fatia do currículo já usa na barra do
-   A4 (`curriculo.css (bloco claro)` §2): repinar os tokens do escuro no container do
-   login. Tudo que lê `var(--surface)`, `var(--accent)` etc. dentro dele volta
-   ao escuro sem tocar em uma linha do `crm.css`.
-
-   Fica no FIM dos @import de propósito: precisa vencer `crm.css (bloco claro)`, que
-   pinta `.login-card` no claro.
+   Fica no FIM dos @import de propósito: precisa vencer os blocos claros.
    ========================================================================== */
-
-/* A landing é a MESMA ilha: a coluna esquerda (título, texto e o botão "Ver a
-   turma") mora fora do `.login-tela-container`, e sem estes tokens o h1 herdava
-   o `--text` do claro sobre o body escuro — 1,09:1, medido. O pin no wrapper
-   cobre a coluna inteira sem duplicar o fundo do body. */
-:root[data-theme="light"] .login-tela-container,
-:root[data-theme="light"] .login-landing {
-  --bg: #090d12;
-  --surface: #10161f;
-  --surface-2: #16202c;
-  --surface-3: #1e2a38;
-  --text: #f8fafc;
-  --dim: #94a3b8;
-  --faint: #8291a8;
-  --line: rgba(255, 255, 255, 0.08);
-  --line-soft: rgba(255, 255, 255, 0.04);
-  --fg: var(--text);
-  --border: var(--line);
-  --accent: #4fb3da;
-  --on-accent: #04202e;
-  --glow: rgba(79, 179, 218, 0.3);
-  /* O vermelho de dado de sala (#d74d42) sobre o card escuro dá 3,57:1 e
-     reprova AA — era a mensagem "Usuário ou senha incorretos", justamente a
-     que precisa ser lida. Este tinte dá 5,92:1 e continua lendo como erro. */
-  --vermelho-sesi-texto: #ff7b72;
-  --suave-vermelho: #ff7b72;
-}
-
-:root[data-theme="light"] .login-tela-container,
-:root[data-theme="light"] .login-landing {
-  --suave-vermelho: #ff7b72;
-}
-
-/* A mensagem de recusa é o texto mais importante desta tela: no escuro ela
-   precisa passar AA, e o --vermelho de dado de sala não passa. */
-:root .login-tela-container .recado-erro,
-:root .login-landing .recado-erro {
-  color: var(--p-github-vermelho);
-  border-color: color-mix(in srgb, var(--p-github-vermelho) 45%, transparent);
-  background: color-mix(in srgb, var(--p-github-vermelho) 10%, transparent);
-}
-
-/* O `<body>` do login pinta o "elástico" da rolagem (crm.css:51) e fica FORA
-   do container — `var(--bg)` aqui resolveria no `:root` (claro), não na ilha.
-   Por isso o valor vai literal. */
-:root[data-theme="light"] body:has(.login-tela-container) {
-  background: #090d12;
-}
-
-/* `crm.css (bloco claro)` troca a sombra preta do cartão pela névoa azulada do
-   claro. Dentro da ilha escura vale a sombra do `crm.css:120`. */
-:root[data-theme="light"] .login-card {
-  box-shadow: 0 25px 60px -20px rgb(0 0 0 / 0.85);
-}
 
 /* O banner do perfil é escuro nos dois temas (foto + véu preto). No claro,
    `--accent-texto` (#0f5e83) some sobre ele; usa o tom do escuro (#98d5ee). */
