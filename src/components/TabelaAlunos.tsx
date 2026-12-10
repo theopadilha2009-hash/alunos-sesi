@@ -55,7 +55,7 @@ export function TabelaAlunos({
             <th scope="col" title="Redes Profissionais (LinkedIn / GitHub / Instagram)">
               Redes
             </th>
-            <th scope="col">Habilidades & Foco</th>
+            <th scope="col">Foco</th>
             {!ocultarColunaSala ? <th scope="col">Sala</th> : null}
             <th scope="col" style={{ textAlign: "right" }}>
               Estrelas

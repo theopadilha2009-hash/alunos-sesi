@@ -202,6 +202,20 @@
   .filtros-enxutos .selecao {
     min-width: 0;
   }
+
+  .controles .filtros-enxutos,
+  .controles .conta {
+    flex: 1 1 100%;
+  }
+}
+
+/* No celular o topo e a busca não ficam presos: juntos eles cobriam mais da
+   metade da tela (162 + 467px num iPhone de 844px, medido em 10/12). */
+@media (max-width: 720px) {
+  .crm-header,
+  .controles {
+    position: static;
+  }
 }
 
 /* Telas menores (pedido de 04/11: "aplicar resolução para todos tipos de
@@ -218,6 +232,12 @@
     flex-wrap: wrap;
   }
 
+}
+
+/* Só enquanto os filtros estão lado a lado: abaixo de 560px eles viram
+   coluna, e ali o `flex-basis` de 12rem virava 12rem de ALTURA por filtro
+   (a barra de busca chegava a 467px no celular, medido em 10/12). */
+@media (min-width: 561px) and (max-width: 1100px) {
   .filtros-enxutos .selecao {
     flex: 1 1 12rem;
   }
