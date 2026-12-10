@@ -48,7 +48,8 @@
   padding-block-start: clamp(1.5rem, 7vh, 6rem);
   position: relative;
   overflow: hidden;
-  background: var(--bg);
+  /* Sem fundo próprio: com `var(--bg)` a coluna do login virava um retângulo
+     de outra cor atrás do card (o "card preto" do print de 10/12). */
 }
 
 /* O fundo do `<body>` acompanha: sem isto, o "elástico" da rolagem no celular

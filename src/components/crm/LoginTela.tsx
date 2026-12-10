@@ -118,19 +118,6 @@ export function LoginTela() {
           >
             Criar Conta
           </button>
-          <button
-            type="button"
-            id="login-tab-ativar"
-            className={`login-aba-btn ${modo === "ativar" ? "login-aba-ativa" : ""}`}
-            onClick={() => setModo("ativar")}
-            onKeyDown={aoSetasDasAbas}
-            role="tab"
-            aria-selected={modo === "ativar"}
-            aria-controls="login-painel-ativar"
-            tabIndex={modo === "ativar" ? 0 : -1}
-          >
-            Ativar
-          </button>
         </div>
 
         <div
@@ -209,6 +196,17 @@ export function LoginTela() {
               disabled={carregandoLogin}
             >
               {carregandoLogin ? "Entrando…" : "Acessar o CRM →"}
+            </button>
+
+            {/* A ativação por código saiu das abas (pedido do Théo, 10/12):
+                é o caminho de poucos, e como aba disputava espaço com o
+                "Entrar". Continua aqui para o aluno que o professor importou. */}
+            <button
+              type="button"
+              className="login-limpar-senha"
+              onClick={() => setModo("ativar")}
+            >
+              Recebi um código do professor
             </button>
           </form>
         </div>
@@ -298,8 +296,7 @@ export function LoginTela() {
 
         <div
           id="login-painel-ativar"
-          role="tabpanel"
-          aria-labelledby="login-tab-ativar"
+          aria-label="Ativar acesso com código"
           style={{ display: modo === "ativar" ? "block" : "none" }}
         >
           <form action={formActionAtivar} className="login-form">
@@ -369,6 +366,14 @@ export function LoginTela() {
               disabled={carregandoAtivar}
             >
               {carregandoAtivar ? "Ativando…" : "Ativar meu acesso →"}
+            </button>
+
+            <button
+              type="button"
+              className="login-limpar-senha"
+              onClick={() => setModo("login")}
+            >
+              ← Voltar para entrar
             </button>
           </form>
         </div>

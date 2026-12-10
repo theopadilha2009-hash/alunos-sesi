@@ -134,3 +134,9 @@ senha trocada pela que ele escolheu (está com ele, não no repo). Testado em
 produção: `admin` entra com sessão de ADM; `theo1234` não entra mais.
 Num banco recriado do zero, a 003 volta a nascer `theo1234` com `!bloqueado` —
 renomeie de novo e rode `npm run senha -- --usuario admin`.
+
+**10/12, conta do Théo recriada:** o banco de 08/12 nasceu só com o `admin`, então
+`theo_padilha@estudante.sesisenai.org.br` não existia e nenhuma senha entrava. Criado
+aluno `theo-padilha` (DSM3, aprovado) + usuário com esse username, `super_adm`, senha
+por `NOVA_SENHA=… npm run senha`. Login testado em produção com Playwright (sessão
+`sesi.usuario` + `sesi.adm`). Banco recriado de novo → recriar esta conta também.

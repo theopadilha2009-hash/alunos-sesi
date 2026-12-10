@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import type { Metadata } from "next";
-import Link from "next/link";
+import { AlternadorTema } from "@/components/AlternadorTema";
 import { CrmApp } from "@/components/crm/CrmApp";
 import { LoginTela } from "@/components/crm/LoginTela";
 import { Roseta } from "@/components/Roseta";
@@ -38,7 +38,6 @@ export default async function PaginaPrincipal() {
   if (!sessao) {
     return (
       <div
-        className="login-landing"
         style={{
           display: "grid",
           gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 26rem), 1fr))",
@@ -49,8 +48,11 @@ export default async function PaginaPrincipal() {
           margin: "0 auto",
           padding: "clamp(1.5rem, 4vw, 3rem)",
           minHeight: "100svh",
+          position: "relative",
         }}
       >
+        {/* Sem sessão não há sidebar, e era só lá que o tema mudava. */}
+        <AlternadorTema className="login-alternador-tema" />
         <section style={{ display: "grid", gap: "1rem", justifyItems: "start" }}>
           <Roseta tamanho={56} />
           <h1
@@ -76,11 +78,6 @@ export default async function PaginaPrincipal() {
             Portfólios, crachás digitais e projetos reais dos estudantes de
             Desenvolvimento de Sistemas do SESI SENAI Joinville.
           </p>
-          <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
-            <Link href="/alunos" className="botao botao-primario">
-              Ver a turma
-            </Link>
-          </div>
         </section>
         <LoginTela />
       </div>

@@ -55,6 +55,14 @@
   transform: translateY(0);
 }
 
+/* Na landing sem sessão não há sidebar: o alternador fica no canto. */
+.login-alternador-tema {
+  position: absolute;
+  top: clamp(1rem, 3vw, 1.5rem);
+  right: clamp(1rem, 3vw, 1.5rem);
+  z-index: 3;
+}
+
 /* O botão oferta o tema de destino: lua no claro, sol no escuro. A troca é
    nos <span> wrappers (o <svg> da Base tem display inline e venceria a
    folha de estilo se a classe estivesse nele). */
