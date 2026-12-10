@@ -122,3 +122,13 @@
 .nav-item {
   border-radius: var(--raio-md);
 }
+
+/* Ícone grudado no rótulo (QA de 10/12): "📇Crachá", "Ver crachá" e o título
+   "Salas & Estudantes SESI" não tinham gap entre o SVG e o texto. */
+.botao-cracha-acao,
+.btn-abrir-cracha-pill,
+.portfolio-secao-titulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}

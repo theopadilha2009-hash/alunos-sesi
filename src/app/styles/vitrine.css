@@ -1083,6 +1083,8 @@ body:has(.crm-layout)::before {
 
 .modo-visualizacao {
   display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
   padding: 3px;
   border: 1px solid var(--line);
   border-radius: var(--raio-p);
